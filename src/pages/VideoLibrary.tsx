@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { Play, QrCode, Search, X, Download, Copy, Check, Film, ExternalLink, Volume2 } from 'lucide-react';
 import scenes from '../data/video-scenes.json';
+import { isRecipientLanguage, recipientLanguages, recipientLanguageNames, recipientCopy, recipientSceneNames, recipientAudio, type RecipientLanguage } from '../data/video-recipient-i18n';
 import '../styles/video-library.css';
 
 type Scene = typeof scenes[number];
@@ -18,10 +19,10 @@ function usePageTitle(title: string) {
   }, [title]);
 }
 
-function SceneImage({ scene }: { scene: Scene }) {
+function SceneImage({ scene, alt }: { scene: Scene; alt?: string }) {
   const [failed, setFailed] = useState(false);
   return <div className="vl-scene-image">
-    {!failed ? <img src={previewUrl(scene)} alt={scene.film} loading="lazy" onError={() => setFailed(true)} /> : <div className="vl-image-fallback"><Film size={36}/></div>}
+    {!failed ? <img src={previewUrl(scene)} alt={alt ?? scene.film} loading="lazy" onError={() => setFailed(true)} /> : <div className="vl-image-fallback"><Film size={36}/></div>}
   </div>;
 }
 
@@ -117,31 +118,74 @@ export function VideoLibrary() {
   </main>;
 }
 
-function ScenePlayer({ scene }: { scene: Scene }) {
+const recipientPreferenceKey = 'takto-recipient-language';
+
+function loadRecipientLanguage(): RecipientLanguage {
+  try {
+    const stored = window.localStorage.getItem(recipientPreferenceKey);
+    if (isRecipientLanguage(stored)) return stored;
+  } catch { /* Storage may be disabled in private browsers. */ }
+  return 'ru';
+}
+
+function RecipientHeader({ language, onChange }: { language: RecipientLanguage; onChange: (language: RecipientLanguage) => void }) {
+  const t = recipientCopy(language);
+  return <div className="vl-receive-top">
+    <Link to="/" className="vl-brand" aria-label={t.brandLabel}>TAKTO.</Link>
+    <div className="vl-recipient-languages" role="group" aria-label={t.languageLabel}>
+      {recipientLanguages.map(option => <button type="button" key={option} lang={option} aria-label={recipientLanguageNames[option]} title={recipientLanguageNames[option]} aria-pressed={language === option} className={language === option ? 'vl-recipient-lang active' : 'vl-recipient-lang'} onClick={() => onChange(option)}>{option.toUpperCase()}</button>)}
+    </div>
+  </div>;
+}
+
+function ScenePlayer({ scene, language }: { scene: Scene; language: RecipientLanguage }) {
   const [playing, setPlaying] = useState(false);
-  const src = 'https://www.youtube-nocookie.com/embed/' + scene.videoId + '?autoplay=1&playsinline=1&rel=0&cc_load_policy=1&cc_lang_pref=ru&hl=ru' + (scene.start ? '&start=' + scene.start : '');
+  const t = recipientCopy(language);
+  const names = recipientSceneNames(scene, language);
+  const params = new URLSearchParams({
+    autoplay: '1', playsinline: '1', rel: '0', cc_load_policy: '1',
+    cc_lang_pref: language, hl: language,
+  });
+  if (scene.start) params.set('start', String(scene.start));
+  const src = 'https://www.youtube-nocookie.com/embed/' + scene.videoId + '?' + params.toString();
   return <div className="vl-player">
-    {playing ? <iframe title={'Видеофрагмент: ' + scene.film} src={src} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/> : <button className="vl-player-start" onClick={() => setPlaying(true)} aria-label="Воспроизвести со звуком"><SceneImage scene={scene}/><span className="vl-player-shade"/><span className="vl-player-cta"><span className="vl-play vl-play-large"><Play size={31} fill="currentColor"/></span><strong>Воспроизвести</strong><span><Volume2 size={16}/> Включи звук</span></span></button>}
+    {playing ? <iframe title={t.videoLabel + ': ' + names.film} src={src} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/> : <button className="vl-player-start" onClick={() => setPlaying(true)} aria-label={t.playWithSound}><SceneImage scene={scene} alt={names.film}/><span className="vl-player-shade"/><span className="vl-player-cta"><span className="vl-play vl-play-large"><Play size={31} fill="currentColor"/></span><strong>{t.play}</strong><span><Volume2 size={16}/> {t.sound}</span></span></button>}
   </div>;
 }
 
 export function VideoScene() {
   const { sceneId } = useParams();
+  const [params, setParams] = useSearchParams();
+  const [preferredLanguage, setPreferredLanguage] = useState<RecipientLanguage>(loadRecipientLanguage);
+  const requestedLanguage = params.get('lang');
+  const language = isRecipientLanguage(requestedLanguage) ? requestedLanguage : preferredLanguage;
+  const t = recipientCopy(language);
   const scene = scenes.find(item => item.id === sceneId);
-  usePageTitle(scene ? scene.film + ' — TAKTO. Кино' : 'Сцена не найдена — TAKTO. Кино');
-  if (!scene) return <main id="main-content" className="vl-receive"><div className="vl-receive-box"><Link to="/" className="vl-brand">TAKTO.</Link><h1>Сцена не найдена.</h1><p>Возможно, ссылка была введена неверно.</p><Link to="/video" className="vl-button vl-primary">К библиотеке сцен</Link></div></main>;
-  return <main id="main-content" className="vl-receive">
+  const names = scene ? recipientSceneNames(scene, language) : null;
+  usePageTitle((names ? names.film : t.notFound) + ' — ' + t.pageSuffix);
+
+  function changeLanguage(nextLanguage: RecipientLanguage) {
+    if (nextLanguage === language) return;
+    setPreferredLanguage(nextLanguage);
+    try { window.localStorage.setItem(recipientPreferenceKey, nextLanguage); } catch { /* Optional preference storage. */ }
+    const nextParams = new URLSearchParams(params);
+    nextParams.set('lang', nextLanguage);
+    setParams(nextParams, { replace: true });
+  }
+
+  if (!scene || !names) return <main id="main-content" className="vl-receive" lang={language}><div className="vl-receive-box"><RecipientHeader language={language} onChange={changeLanguage}/><h1>{t.notFound}</h1><p>{t.notFoundDescription}</p><Link to="/video" className="vl-button vl-primary">{t.library}</Link></div></main>;
+  return <main id="main-content" className="vl-receive" lang={language}>
     <div className="vl-receive-box">
-      <Link to="/" className="vl-brand" aria-label="TAKTO. — главная">TAKTO.</Link>
-      <p className="vl-kicker">ПОСЛАНИЕ В КАДРАХ</p>
-      <h1>Это для тебя.</h1>
-      <p className="vl-receive-intro">Иногда кино говорит о чувствах лучше любых слов.</p>
-      <ScenePlayer key={scene.id} scene={scene}/>
-      <div className="vl-receive-info"><div><h2>{scene.title}</h2><p>{scene.film} · {scene.year}</p></div><span className="vl-receive-heart" aria-hidden="true">♥</span></div>
-      <p className="vl-language">Оригинал: {scene.language}. Субтитры — при наличии.</p>
-      <a href={watchUrl(scene)} target="_blank" rel="noopener noreferrer" className="vl-watch-link">Если видео не запускается, открыть на YouTube <ExternalLink size={15}/></a>
-      <p className="vl-credit">Источник: {scene.source}</p>
-      <Link to="/video" className="vl-back">Все сцены TAKTO.</Link>
+      <RecipientHeader language={language} onChange={changeLanguage}/>
+      <p className="vl-kicker">{t.kicker}</p>
+      <h1>{t.heading}</h1>
+      <p className="vl-receive-intro">{t.intro}</p>
+      <ScenePlayer key={scene.id} scene={scene} language={language}/>
+      <div className="vl-receive-info"><div><h2>{names.title}</h2><p>{names.film} · {scene.year}</p></div><span className="vl-receive-heart" aria-hidden="true">♥</span></div>
+      <p className="vl-language">{t.original}: {recipientAudio(scene.language, language)}. {t.captions}</p>
+      <a href={watchUrl(scene)} target="_blank" rel="noopener noreferrer" className="vl-watch-link">{t.fallback} <ExternalLink size={15}/></a>
+      <p className="vl-credit">{t.source}: {scene.source}</p>
+      <Link to="/video" className="vl-back">{t.allScenes}</Link>
     </div>
   </main>;
 }
