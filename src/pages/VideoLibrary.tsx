@@ -2,12 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Play, QrCode, Search, X, Download, Copy, Check, Film, ExternalLink, Volume2 } from 'lucide-react';
 import scenes from '../data/video-scenes.json';
-import qrMatrices from '../data/video-qr.json';
 import '../styles/video-library.css';
 
 type Scene = typeof scenes[number];
 const groups = ['Все сцены', 'Сильные признания', 'Нежность', 'Навсегда'];
-const matrices: Record<string, string[]> = qrMatrices;
 const sceneUrl = (scene: Scene) => 'https://takto.uz/video/' + scene.id;
 const watchUrl = (scene: Scene) => 'https://www.youtube.com/watch?v=' + scene.videoId + (scene.start ? '&t=' + scene.start + 's' : '');
 const previewUrl = (scene: Scene) => 'https://i.ytimg.com/vi/' + scene.videoId + '/hqdefault.jpg';
@@ -27,36 +25,16 @@ function SceneImage({ scene }: { scene: Scene }) {
   </div>;
 }
 
-function drawQR(canvas: HTMLCanvasElement, scene: Scene) {
-  const matrix = matrices[scene.id];
-  if (!matrix) return false;
-  // Four white modules on every side; integer-sized pixels preserve crisp edges in print.
-  const unit = Math.floor(1440 / (matrix.length + 8));
-  const side = (matrix.length + 8) * unit;
-  canvas.width = side;
-  canvas.height = side;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return false;
-  ctx.fillStyle = '#ffffff';
-  ctx.fillRect(0, 0, side, side);
-  ctx.fillStyle = '#000000';
-  matrix.forEach((row, y) => [...row].forEach((bit, x) => {
-    if (bit === '1') ctx.fillRect((x + 4) * unit, (y + 4) * unit, unit, unit);
-  }));
-  return true;
-}
-
 function QRDialog({ scene, onClose }: { scene: Scene; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
-  const canvas = useRef<HTMLCanvasElement>(null);
   const [copied, setCopied] = useState(false);
-  const [ready, setReady] = useState(false);
+  const [qrFailed, setQRFailed] = useState(false);
   const [copyError, setCopyError] = useState(false);
   const url = sceneUrl(scene);
+  const qrUrl = "/assets/video-qr/" + scene.id + ".png";
 
   useEffect(() => {
     if (ref.current && !ref.current.open) ref.current.showModal();
-    if (canvas.current) setReady(drawQR(canvas.current, scene));
   }, [scene]);
 
   async function copy() {
@@ -69,26 +47,17 @@ function QRDialog({ scene, onClose }: { scene: Scene; onClose: () => void }) {
     }
   }
 
-  function download() {
-    if (!canvas.current || !ready) return;
-    const anchor = document.createElement('a');
-    anchor.href = canvas.current.toDataURL('image/png');
-    anchor.download = 'TAKTO_QR_' + scene.id + '.png';
-    anchor.click();
-  }
-
   return <dialog className="vl-qr-dialog" ref={ref} onClose={onClose} aria-labelledby="vl-qr-title" onClick={event => { if (event.target === event.currentTarget) ref.current?.close(); }}>
     <div className="vl-qr-inner">
       <button className="vl-close" onClick={() => ref.current?.close()} aria-label="Закрыть"><X size={24}/></button>
       <p className="vl-kicker">TAKTO. / QR ДЛЯ ПОДАРКА</p>
       <h2 id="vl-qr-title">{scene.title}</h2>
       <p className="vl-qr-film">{scene.film} · {scene.year}</p>
-      <canvas ref={canvas} className="vl-qr-canvas" role="img" aria-label={'QR-код для сцены ' + scene.film}/>
-      {!ready && <p role="status">QR пока недоступен. Ссылку можно скопировать вручную.</p>}
+      {!qrFailed ? <img src={qrUrl} className="vl-qr-canvas" alt={'QR-код для сцены ' + scene.film} onError={() => setQRFailed(true)}/> : <p role="status">QR пока недоступен. Ссылку можно скопировать вручную.</p>}
       <label className="vl-url-label" htmlFor="vl-qr-url">Ссылка на сцену</label>
       <input id="vl-qr-url" readOnly value={url} onFocus={e => e.currentTarget.select()} />
       <div className="vl-qr-actions">
-        <button type="button" disabled={!ready} className="vl-button vl-primary" onClick={download}><Download size={18}/> Скачать PNG</button>
+        {!qrFailed && <a href={qrUrl} download={'TAKTO_QR_' + scene.id + '.png'} className="vl-button vl-primary"><Download size={18}/> Скачать PNG</a>}
         <button type="button" className="vl-button vl-outline" onClick={copy}>{copied ? <Check size={18}/> : <Copy size={18}/>}{copied ? 'Скопировано' : 'Копировать'}</button>
       </div>
       {copyError && <p role="status">Выделите ссылку в поле и скопируйте вручную.</p>}

@@ -13,9 +13,9 @@
 Сгенерируйте QR-матрицы (только для разработки, в браузере зависимости нет):
 
 ```sh
-python -m pip install reportlab
+python -m pip install reportlab pillow
 python scripts/generate-video-qr.py
 npm run build
 ```
 
-Закоммитьте оба JSON-файла. После публикации проверьте страницу и QR на телефоне. Для новых категорий измените список групп в `src/pages/VideoLibrary.tsx`.
+Закоммитьте оба JSON-файла и PNG-файлы из `public/assets/video-qr/`. После публикации проверьте страницу и QR на телефоне. Для новых категорий измените список групп в `src/pages/VideoLibrary.tsx`.
