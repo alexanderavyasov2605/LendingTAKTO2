@@ -1,0 +1,74 @@
+[
+  {
+    "id": "notebook",
+    "film": "Дневник памяти",
+    "year": 2004,
+    "title": "Выбирать тебя снова",
+    "category": "Сильные признания",
+    "description": "Ной говорит Элли о том, почему хочет быть с ней, несмотря на всё.",
+    "videoId": "6CXPfc2q0II",
+    "source": "Warner Bros. Entertainment",
+    "start": 60,
+    "language": "Английский"
+  },
+  {
+    "id": "pride-and-prejudice",
+    "film": "Гордость и предубеждение",
+    "year": 2005,
+    "title": "Чувства сильнее гордости",
+    "category": "Сильные признания",
+    "description": "Мистер Дарси встречает Элизабет на рассвете и снова открывает ей своё сердце.",
+    "videoId": "gQ-277tFXlI",
+    "source": "Focus Features",
+    "start": 0,
+    "language": "Английский"
+  },
+  {
+    "id": "notting-hill",
+    "film": "Ноттинг Хилл",
+    "year": 1999,
+    "title": "Быть любимой собой",
+    "category": "Нежность",
+    "description": "Анна оставляет за спиной свою славу и честно говорит Уильяму о своих чувствах.",
+    "videoId": "ffryI72TFt0",
+    "source": "Universal Pictures",
+    "start": 0,
+    "language": "Английский"
+  },
+  {
+    "id": "when-harry-met-sally",
+    "film": "Когда Гарри встретил Салли",
+    "year": 1989,
+    "title": "Не ждать больше ни дня",
+    "category": "Сильные признания",
+    "description": "Гарри в новогоднюю ночь рассказывает Салли, почему хочет провести с ней всю жизнь.",
+    "videoId": "ovkiChacfc8",
+    "source": "Movieclips",
+    "start": 0,
+    "language": "Английский"
+  },
+  {
+    "id": "love-actually",
+    "film": "Реальная любовь",
+    "year": 2003,
+    "title": "Любовь без границ",
+    "category": "Навсегда",
+    "description": "Джейми делает предложение Аурелии на её родном языке, не боясь ошибиться.",
+    "videoId": "TRHSyu4_odw",
+    "source": "Universal Pictures",
+    "start": 0,
+    "language": "Английский и португальский"
+  },
+  {
+    "id": "about-time",
+    "film": "Бойфренд из будущего",
+    "year": 2013,
+    "title": "Счастье в простом",
+    "category": "Нежность",
+    "description": "Тим выбирает обычное тихое утро для одного из самых важных вопросов в жизни.",
+    "videoId": "2JkTrIVESVc",
+    "source": "RomComs",
+    "start": 0,
+    "language": "Английский"
+  }
+]
