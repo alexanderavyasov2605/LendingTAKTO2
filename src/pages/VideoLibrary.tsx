@@ -2,14 +2,16 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { Play, QrCode, Search, X, Download, Copy, Check, Film, ExternalLink, Volume2 } from 'lucide-react';
 import scenes from '../data/video-scenes.json';
+import giftVideos from '../data/video-gifts.json';
 import { isRecipientLanguage, recipientLanguages, recipientLanguageNames, recipientCopy, recipientSceneNames, recipientAudio, type RecipientLanguage } from '../data/video-recipient-i18n';
 import '../styles/video-library.css';
 
 type Scene = typeof scenes[number];
+type RecipientScene = Pick<Scene, 'id' | 'film' | 'title' | 'videoId' | 'start'>;
 const groups = ['Все сцены', 'Сильные признания', 'Нежность', 'Навсегда'];
 const sceneUrl = (scene: Scene) => 'https://takto.uz/video/' + scene.id;
-const watchUrl = (scene: Scene) => 'https://www.youtube.com/watch?v=' + scene.videoId + (scene.start ? '&t=' + scene.start + 's' : '');
-const previewUrl = (scene: Scene) => 'https://i.ytimg.com/vi/' + scene.videoId + '/hqdefault.jpg';
+const watchUrl = (scene: Pick<Scene, 'videoId' | 'start'>) => 'https://www.youtube.com/watch?v=' + scene.videoId + (scene.start ? '&t=' + scene.start + 's' : '');
+const previewUrl = (scene: Pick<Scene, 'videoId'>) => 'https://i.ytimg.com/vi/' + scene.videoId + '/hqdefault.jpg';
 
 function usePageTitle(title: string) {
   useEffect(() => {
@@ -19,7 +21,7 @@ function usePageTitle(title: string) {
   }, [title]);
 }
 
-function SceneImage({ scene, alt }: { scene: Scene; alt?: string }) {
+function SceneImage({ scene, alt }: { scene: Pick<Scene, 'film' | 'videoId'>; alt?: string }) {
   const [failed, setFailed] = useState(false);
   return <div className="vl-scene-image">
     {!failed ? <img src={previewUrl(scene)} alt={alt ?? scene.film} loading="lazy" onError={() => setFailed(true)} /> : <div className="vl-image-fallback"><Film size={36}/></div>}
@@ -138,7 +140,7 @@ function RecipientHeader({ language, onChange }: { language: RecipientLanguage; 
   </div>;
 }
 
-function ScenePlayer({ scene, language }: { scene: Scene; language: RecipientLanguage }) {
+function ScenePlayer({ scene, language }: { scene: RecipientScene; language: RecipientLanguage }) {
   const [playing, setPlaying] = useState(false);
   const t = recipientCopy(language);
   const names = recipientSceneNames(scene, language);
@@ -160,9 +162,21 @@ export function VideoScene() {
   const requestedLanguage = params.get('lang');
   const language = isRecipientLanguage(requestedLanguage) ? requestedLanguage : preferredLanguage;
   const t = recipientCopy(language);
-  const scene = scenes.find(item => item.id === sceneId);
+  const publicScene = scenes.find(item => item.id === sceneId);
+  const gift = giftVideos.find(item => item.id === sceneId);
+  const scene: RecipientScene | undefined = publicScene ?? (gift ? { ...gift, film: t.personalVideo, title: t.personalVideo } : undefined);
   const names = scene ? recipientSceneNames(scene, language) : null;
   usePageTitle((names ? names.film : t.notFound) + ' — ' + t.pageSuffix);
+  useEffect(() => {
+    if (!gift) return;
+    const existing = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    const meta = existing ?? document.createElement('meta');
+    const previous = meta.content;
+    meta.name = 'robots';
+    meta.content = 'noindex, nofollow';
+    if (!existing) document.head.appendChild(meta);
+    return () => { if (existing) meta.content = previous; else meta.remove(); };
+  }, [gift]);
 
   function changeLanguage(nextLanguage: RecipientLanguage) {
     if (nextLanguage === language) return;
@@ -181,11 +195,11 @@ export function VideoScene() {
       <h1>{t.heading}</h1>
       <p className="vl-receive-intro">{t.intro}</p>
       <ScenePlayer key={scene.id} scene={scene} language={language}/>
-      <div className="vl-receive-info"><div><h2>{names.title}</h2><p>{names.film} · {scene.year}</p></div><span className="vl-receive-heart" aria-hidden="true">♥</span></div>
-      <p className="vl-language">{t.original}: {recipientAudio(scene.language, language)}. {t.captions}</p>
+      {publicScene && <div className="vl-receive-info"><div><h2>{names.title}</h2><p>{names.film} · {publicScene.year}</p></div><span className="vl-receive-heart" aria-hidden="true">♥</span></div>}
+      <p className="vl-language">{publicScene ? <>{t.original}: {recipientAudio(publicScene.language, language)}. </> : null}{t.captions}</p>
       <a href={watchUrl(scene)} target="_blank" rel="noopener noreferrer" className="vl-watch-link">{t.fallback} <ExternalLink size={15}/></a>
-      <p className="vl-credit">{t.source}: {scene.source}</p>
-      <Link to="/video" className="vl-back">{t.allScenes}</Link>
+      {publicScene && <><p className="vl-credit">{t.source}: {publicScene.source}</p>
+      <Link to="/video" className="vl-back">{t.allScenes}</Link></>}
     </div>
   </main>;
 }
