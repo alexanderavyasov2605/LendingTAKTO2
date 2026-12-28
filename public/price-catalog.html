@@ -435,6 +435,44 @@ body{overflow-x:clip}
 @media(max-width:650px){.how-quick.how-section{padding:12px;margin:1px 0 9px;border-radius:14px;scroll-margin-top:15px}.how-quick-head{gap:9px}.how-quick-copy h2{font-size:18px}.how-quick-copy p{font-size:12px}.how-quick-actions{gap:6px}.how-quick-btn{min-height:70px;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:7px 4px;gap:4px;font-size:12px}.how-quick-btn svg{width:21px;height:21px;flex-basis:21px}.how-arrow{margin-left:0;flex:0 0 6px;width:6px;height:6px}.how-quick-body .how-info{padding:13px}.how-quick .how-footer{margin-top:12px}}
 @media(max-width:360px){.how-quick-btn{font-size:11px}.how-quick-copy p{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.how-quick-body .how-panel:not([hidden]){animation:none!important}}
+
+/* Quick information controls: icon tiles and a lightweight floating sheet. */
+.how-quick-actions{gap:9px}
+.how-quick-btn{gap:9px;padding:8px 10px;min-height:60px;background:#fff9ef;box-shadow:0 1px 0 rgba(122,107,82,.07);transition:background .22s,border-color .22s,transform .22s cubic-bezier(.16,1,.3,1)}
+.how-quick-btn svg{box-sizing:border-box;width:37px;height:37px;flex:0 0 37px;padding:7px;border-radius:11px;background:#f4dfa4;--quick-icon-bg:#f4dfa4;stroke-width:1.8;color:#303800}
+.how-quick-btn[data-how-open=delivery] svg{background:#e1e8c7;--quick-icon-bg:#e1e8c7}
+.how-quick-btn[data-how-open=payment] svg{background:#dbe3f2;--quick-icon-bg:#dbe3f2}
+.how-quick-btn:hover,.how-quick-btn[aria-expanded=true]{background:#f5e8cc;border-color:#c5ad77;transform:translateY(-2px)}
+.how-quick-btn:active{transform:scale(.97)}
+.how-quick-btn[aria-expanded=true] .how-arrow{transform:translateY(2px) rotate(225deg)}
+.how-quick-body{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(920px,calc(100vw - 28px));max-height:calc(100vh - 36px);max-height:calc(100dvh - 30px - env(safe-area-inset-top,0px));overflow:auto;overscroll-behavior:contain;z-index:24;margin:0;padding:20px;border:1px solid #cfbfa8;background:#fff8ed;border-radius:19px;box-shadow:0 24px 65px rgba(37,39,20,.27),0 2px 8px rgba(37,39,20,.12);scrollbar-width:thin;will-change:opacity,transform}
+.how-quick-body .how-panel:not([hidden]){animation:none}
+.how-pop-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:12px;margin-bottom:13px;border-bottom:1px solid #e6dac6}
+.how-pop-head h3{font-family:Georgia,'Times New Roman',serif;font-size:clamp(24px,3vw,36px);line-height:1.05;letter-spacing:-.045em;margin:0;color:#252910}
+.how-pop-close{flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center;color:#303800;background:#f1e5d2;font-size:25px;line-height:1;border:1px solid #d8c9b5;border-radius:999px;transition:transform .18s,background .18s}
+.how-pop-close:hover{background:#ffdd68;transform:rotate(6deg)}
+.how-quick-body .how-info{border-radius:13px;padding:18px;min-height:108px;align-content:center}
+.how-quick-body .how-info p{font-size:15px;line-height:1.5}
+.how-quick-body .how-info h3{font-size:18px}
+.how-quick-body .how-footer{margin-bottom:0}
+@media(max-width:650px){
+ .how-quick-actions{gap:6px}
+ .how-quick-btn{min-height:76px;gap:4px;padding:7px 4px}
+ .how-quick-btn svg{width:34px;height:34px;flex:0 0 34px;padding:6px}
+ .how-quick-btn span{font-size:12px}
+ .how-quick-body{top:calc(8px + env(safe-area-inset-top,0px));width:calc(100vw - 16px);max-height:calc(100dvh - 18px - env(safe-area-inset-top,0px));border-radius:16px;padding:14px}
+ .how-pop-head{padding-bottom:10px;margin-bottom:10px}
+ .how-pop-head h3{font-size:26px}
+ .how-quick-body .how-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .how-quick-body .how-step{display:flex;flex-direction:column;gap:6px;padding:10px}
+ .how-quick-body .how-step h3{font-size:15px}
+ .how-quick-body .how-step p{font-size:13px;line-height:1.4}
+ .how-quick-body .how-num{font-size:23px}
+ .how-quick-body .how-info{padding:13px}
+ .how-quick-body .how-footer{gap:10px}
+}
+@media(max-width:360px){.how-quick-btn span{font-size:11px}.how-quick-body .how-step p{font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){.how-quick-btn,.how-quick-btn:hover,.how-quick-btn:active,.how-pop-close:hover{transform:none}}
 </style><link rel="canonical" href="https://takto.uz/price">
 
 
@@ -552,7 +590,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    <button type="button" class="how-quick-btn" data-how-open="payment" aria-expanded="false" aria-controls="how-panel-payment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M3 10h18M6 15h4m3 0h3"/></svg><span data-i18n="howQuickPayment">Оплата и сроки</span><i class="how-arrow" aria-hidden="true"></i></button>
   </div>
  </div>
- <div class="how-quick-body" id="how-quick-body" hidden>
+ <div class="how-quick-body" id="how-quick-body" role="region" aria-labelledby="how-pop-title" hidden>
+<div class="how-pop-head"><h3 id="how-pop-title" data-i18n="howQuickOrder">Как заказать</h3><button type="button" id="how-pop-close" class="how-pop-close" aria-label="Закрыть" data-i18n-aria="close">×</button></div>
+
   <div class="how-panel" id="how-panel-steps" data-how-panel="steps" hidden>
    <ol class="how-steps">
     <li class="how-step"><span class="how-num" aria-hidden="true">01</span><div><h3 data-i18n="howStep1">Выбери подарок</h3><p data-i18n="howStep1Desc">Найди в каталоге нужные товары, нажми «+» и укажи количество.</p></div></li>
@@ -1972,19 +2012,45 @@ document.getElementById("hero-image").src=window.TAKTO_ASSETS["gift-sets-photo.w
  steps.forEach((step,i)=>{step.style.setProperty('--how-delay',i*55+'ms');observer.observe(step)});
 })();
 ;(() => {
- const section=document.getElementById('how-order'),body=document.getElementById('how-quick-body');if(!section||!body)return;
+ const section=document.getElementById('how-order'),body=document.getElementById('how-quick-body'),title=document.getElementById('how-pop-title'),closeButton=document.getElementById('how-pop-close');if(!section||!body||!title||!closeButton)return;
  const buttons=[...section.querySelectorAll('[data-how-open]')],panels=[...section.querySelectorAll('[data-how-panel]')];
- let active=null;
- function choose(name,toggle=true){
-  if(!buttons.some(b=>b.dataset.howOpen===name))return;
-  active=toggle&&active===name?null:name;
-  buttons.forEach(b=>b.setAttribute('aria-expanded',String(b.dataset.howOpen===active)));
-  panels.forEach(p=>p.hidden=p.dataset.howPanel!==active);
-  body.hidden=!active;
+ const reduce=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let active=null,animation=null,startY=0,ignoreScrollUntil=0,opener=null;
+ function stopAnimation(){if(animation){animation.cancel();animation=null}}
+ function close(restoreFocus=false){
+  if(!active)return;
+  active=null;buttons.forEach(b=>b.setAttribute('aria-expanded','false'));
+  const focused=body.contains(document.activeElement);stopAnimation();
+  function finish(){if(active)return;body.hidden=true;panels.forEach(p=>p.hidden=true);if(restoreFocus||(focused&&window.scrollY===startY))opener?.focus({preventScroll:true})}
+  if(reduce()||!body.animate){finish();return}
+  const a=body.animate([{opacity:1,transform:'translate(-50%,0) scale(1)'},{opacity:0,transform:'translate(-50%,-14px) scale(.985)'}],{duration:180,easing:'cubic-bezier(.4,0,.6,1)',fill:'both'});animation=a;
+  a.finished.then(()=>{if(animation===a){animation=null;finish();a.cancel()}},()=>{})
+ }
+ function choose(name,toggle=true,fromHash=false){
+  const button=buttons.find(b=>b.dataset.howOpen===name);
+  if(!button)return;
+  if(toggle&&active===name){close(true);return}
+  const switching=!!active&&!body.hidden;stopAnimation();active=name;opener=button;
+  buttons.forEach(b=>b.setAttribute('aria-expanded',String(b===button)));
+  panels.forEach(p=>p.hidden=p.dataset.howPanel!==name);
+  const label=button.querySelector('[data-i18n]');title.dataset.i18n=label.dataset.i18n;title.textContent=label.textContent;
+  body.hidden=false;body.scrollTop=0;startY=window.scrollY;ignoreScrollUntil=fromHash?performance.now()+850:0;
+  if(!reduce()&&body.animate&&!switching){
+   const a=body.animate([{opacity:0,transform:'translate(-50%,-17px) scale(.97)'},{opacity:1,transform:'translate(-50%,0) scale(1)'}],{duration:330,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'});animation=a;
+   a.finished.then(()=>{if(animation===a){animation=null;a.cancel()}},()=>{})
+  }
  }
  buttons.forEach(b=>b.addEventListener('click',()=>choose(b.dataset.howOpen)));
- function openFromHash(){const hash=location.hash;if(hash==='#how-order')choose('steps',false);else if(hash==='#how-delivery')choose('delivery',false);else if(hash==='#how-payment')choose('payment',false)}
- document.querySelector('.hero-help')?.addEventListener('click',()=>choose('steps',false));
+ closeButton.addEventListener('click',()=>close(true));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active&&!document.querySelector('dialog[open]'))close(true)});
+ document.addEventListener('pointerdown',e=>{if(active&&!section.contains(e.target)&&!e.target.closest('.hero-help'))close(false)});
+ window.addEventListener('scroll',()=>{
+  if(!active)return;
+  if(performance.now()<ignoreScrollUntil){startY=window.scrollY;return}
+  if(Math.abs(window.scrollY-startY)>36)close(false)
+ },{passive:true});
+ function openFromHash(){const hash=location.hash;if(hash==='#how-order')choose('steps',false,true);else if(hash==='#how-delivery')choose('delivery',false,true);else if(hash==='#how-payment')choose('payment',false,true)}
+ document.querySelector('.hero-help')?.addEventListener('click',e=>{e.preventDefault();choose('steps',false)});
  window.addEventListener('hashchange',openFromHash);
  openFromHash();
 })();
