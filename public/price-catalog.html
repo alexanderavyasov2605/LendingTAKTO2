@@ -365,6 +365,48 @@ body{overflow-x:clip}
 @keyframes takto-added{0%,100%{transform:scale(1)}40%{transform:scale(1.18)}}
 @media(max-width:650px){.takto-play{grid-template-columns:1fr;padding:22px 17px;gap:19px;border-radius:19px}.takto-play h2{font-size:46px}.play-kicker{margin-bottom:10px}.takto-play h2{margin-bottom:12px}#play-description{margin-bottom:13px}.play-reset{margin-top:12px}.play-board{gap:9px}.play-back,.play-front{border-radius:10px}.play-card{aspect-ratio:1/1.08}.play-back strong{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.play-inner,.play-track span{transition:none}.play-card.bingo,.play-confetti i,.hero h1:after,.add.takto-pop{animation:none!important}.play-confetti{display:none}}
+
+/* Order and delivery: a compact editorial guide, readable on a phone. */
+.hero-help{margin:14px 0 0;display:inline-flex;align-self:flex-start;align-items:center;gap:8px;color:#424b1c;font-size:14px;font-weight:750;text-decoration:underline;text-underline-offset:4px;min-height:30px}
+.hero-help:hover{color:var(--green)}
+.how-section{scroll-margin-top:126px;margin-top:38px;padding:clamp(20px,3.4vw,40px);border-radius:22px;background:#f8f0e4;border:1px solid #d1c0a8}
+.how-heading{display:grid;grid-template-columns:1.2fr .8fr;align-items:end;gap:19px;margin-bottom:25px}
+.how-kicker{font-size:12px;font-weight:800;letter-spacing:.10em;color:#647037;margin-bottom:9px}
+.how-heading h2{font-family:Georgia,'Times New Roman',serif;font-size:clamp(32px,4.4vw,57px);letter-spacing:-.055em;line-height:1.02;margin:0;color:#252910}
+.how-heading>p{font-size:15px;color:var(--muted);line-height:1.5;max-width:385px}
+.how-steps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.how-step{background:#ede0ce;border:1px solid #e0d2bc;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s}
+.how-step:hover{transform:translateY(-3px);background:#f1e4d1}
+.how-num{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:30px;line-height:1.1;color:#707a41}
+.how-step h3,.how-info h3{font-size:17px;line-height:1.2;letter-spacing:-.02em;margin:0 0 7px}
+.how-step p,.how-info p{color:#4f4b3d;font-size:14px;line-height:1.5;margin:0}
+.how-details{margin-top:13px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.how-info{--how-bg:#ffdd68;border-radius:14px;padding:17px;display:grid;grid-template-columns:42px minmax(0,1fr);gap:13px;align-items:start;background:var(--how-bg)}
+.how-info:nth-child(2){--how-bg:#e3e8cf}
+.how-info-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;border:1px solid rgba(48,56,0,.24)}
+.how-info-icon svg{width:26px;height:26px}
+.how-footer{display:flex;align-items:center;justify-content:space-between;gap:18px;border-top:1px solid #d8c9b5;margin-top:17px;padding-top:17px}
+.how-footer p{font-size:14px;color:var(--muted)}
+.how-footer .button{flex-shrink:0;border-radius:999px}
+.how-step.how-in{animation:how-rise .5s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--how-delay)}
+@keyframes how-rise{from{opacity:.2;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:920px){.how-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
+ .hero-help{margin-top:8px;min-height:30px}
+ .how-section{margin-top:25px;padding:18px 14px;border-radius:17px}
+ .how-heading{grid-template-columns:1fr;gap:9px;margin-bottom:16px}
+ .how-heading h2{font-size:36px}
+ .how-heading>p{font-size:14px}
+ .how-steps{grid-template-columns:1fr;gap:8px}
+ .how-step{display:grid;grid-template-columns:39px minmax(0,1fr);gap:12px;padding:13px}
+ .how-num{font-size:26px}
+ .how-step h3,.how-info h3{font-size:16px;margin-bottom:4px}
+ .how-details{grid-template-columns:1fr;gap:8px;margin-top:10px}
+ .how-info{padding:13px}
+ .how-footer{align-items:flex-start;flex-direction:column;gap:11px}
+ .how-footer .button{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.how-step.how-in{animation:none!important}.how-step:hover{transform:none}}
 </style><link rel="canonical" href="https://takto.uz/price">
 
 
@@ -470,12 +512,32 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <header class="top"><div class="wrap nav"><a class="brand" href="#" aria-label="ТАКТО — начало" data-i18n-aria="brandAria"><strong>TAKTO<span>.</span></strong><small>studio</small></a><span class="city" data-i18n="city">Ташкент · UZ</span><a class="direct" href="https://www.instagram.com/taktto.uz/" target="_blank" rel="noopener">Instagram</a><a class="direct direct-tg" href="https://t.me/takto_order" target="_blank" rel="noopener">Telegram</a><div class="lang-switch" id="lang-switch" role="group" aria-label="Язык" data-i18n-aria="language"><button type="button" data-lang="ru" lang="ru" aria-label="Русский" aria-pressed="true">RU</button><button type="button" data-lang="uz" lang="uz" aria-label="O‘zbekcha" aria-pressed="false">UZ</button></div></div></header>
 <main class="wrap">
 <section class="hero" aria-labelledby="hero-title">
- <div class="hero-copy"><span class="eyebrow"><span class="dot"></span><span data-i18n="eyebrow">Студия персональных подарков</span></span><h1 id="hero-title"><span class="hero-line" data-i18n="hero1">Прайс-</span><br><span class="hero-line" data-i18n="hero2">каталог</span><span>.</span></h1><p data-i18n="heroDesc">Персональные подарки, печатная продукция и фирменные наборы. Сделаем на заказ в Ташкенте.</p><div class="hero-buttons"><a href="#catalog" class="button primary" data-i18n="browse">Смотреть каталог</a><a href="https://t.me/takto_order" target="_blank" rel="noopener" class="button secondary" data-i18n="writeTg">Написать в Telegram</a></div></div>
+ <div class="hero-copy"><span class="eyebrow"><span class="dot"></span><span data-i18n="eyebrow">Студия персональных подарков</span></span><h1 id="hero-title"><span class="hero-line" data-i18n="hero1">Прайс-</span><br><span class="hero-line" data-i18n="hero2">каталог</span><span>.</span></h1><p data-i18n="heroDesc">Персональные подарки, печатная продукция и фирменные наборы. Сделаем на заказ в Ташкенте.</p><div class="hero-buttons"><a href="#catalog" class="button primary" data-i18n="browse">Смотреть каталог</a><a href="https://t.me/takto_order" target="_blank" rel="noopener" class="button secondary" data-i18n="writeTg">Написать в Telegram</a></div><a class="hero-help" href="#how-order"><span data-i18n="howLink">Как заказать и получить</span><span aria-hidden="true">↓</span></a></div>
  <div class="hero-pic"><img id="hero-image" alt="Пример оформления подарочного набора" data-i18n-alt="heroAlt"><div class="photo-tag" data-i18n="photoTag">Сделано с любовью ♡</div><span class="hero-sticker"><span data-i18n="sticker1">ТВОЁ.</span><br><span data-i18n="sticker2">НАВСЕГДА.</span></span></div>
 </section>
 <section class="intro" id="catalog"><div><p class="kicker" data-i18n="kicker">TAKTO. / АССОРТИМЕНТ</p><h2><span class="catalog-label" data-i18n="catalog">Каталог</span><span>.</span></h2></div><p class="intro-desc" data-i18n="intro">Выбери категорию, добавь нужные позиции и отправь заявку. Цены в сумах.</p></section>
 <div class="controls"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="query" type="search" placeholder="Найти товар..." data-i18n-placeholder="searchPlaceholder" autocomplete="off" aria-label="Найти товар" data-i18n-aria="searchLabel"><button id="clear" type="button" aria-label="Очистить поиск" data-i18n-aria="clearSearch" hidden>×</button></label><nav class="chips" id="chips" aria-label="Категории" data-i18n-aria="categories"></nav><div id="search-status" role="status" aria-live="polite"></div></div>
 <div class="catalog" id="catalog-list"></div>
+<section class="how-section" id="how-order" aria-labelledby="how-title">
+ <div class="how-heading"><div><p class="how-kicker">TAKTO. / <span data-i18n="howKicker">ИНФОРМАЦИЯ</span></p><h2 id="how-title" data-i18n="howTitle">Как заказать и получить.</h2></div><p data-i18n="howIntro">От идеи до готового подарка. Всё обсуждаем напрямую в Telegram, без сложного оформления.</p></div>
+ <ol class="how-steps">
+  <li class="how-step"><span class="how-num" aria-hidden="true">01</span><div><h3 data-i18n="howStep1">Выбери подарок</h3><p data-i18n="howStep1Desc">Найди в каталоге нужные товары, нажми «+» и укажи количество.</p></div></li>
+  <li class="how-step"><span class="how-num" aria-hidden="true">02</span><div><h3 data-i18n="howStep2">Отправь заявку</h3><p data-i18n="howStep2Desc">Открой «Моя заявка», отправь её в Telegram. Пришли фото, текст или свою идею.</p></div></li>
+  <li class="how-step"><span class="how-num" aria-hidden="true">03</span><div><h3 data-i18n="howStep3">Согласуй детали</h3><p data-i18n="howStep3Desc">Уточним дизайн, итоговую цену, срок изготовления и условия оплаты.</p></div></li>
+  <li class="how-step"><span class="how-num" aria-hidden="true">04</span><div><h3 data-i18n="howStep4">Получи заказ</h3><p data-i18n="howStep4Desc">Согласуем удобный способ получения и время, когда заказ будет готов.</p></div></li>
+ </ol>
+ <div class="how-details">
+  <article class="how-info">
+   <div class="how-info-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 8h18v15H2zM20 13h5l5 5v5H20M20 18h10"/><circle cx="8" cy="24" r="3" fill="var(--how-bg)"/><circle cx="25" cy="24" r="3" fill="var(--how-bg)"/></svg></div>
+   <div><h3 data-i18n="howDelivery">Доставка и получение</h3><p data-i18n="howDeliveryDesc">Укажи город, район и желаемую дату в Telegram. Уточним доступный способ получения, стоимость доставки и время до подтверждения заказа.</p></div>
+  </article>
+  <article class="how-info">
+   <div class="how-info-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="4"/><path d="M3 13h26M8 20h5m4 0h3"/></svg></div>
+   <div><h3 data-i18n="howPayment">Оплата и сроки</h3><p data-i18n="howPaymentDesc">Изделия делаем под заказ. Срок зависит от объёма и сложности. Итоговую сумму и способ оплаты согласуем с тобой заранее.</p></div>
+  </article>
+ </div>
+ <div class="how-footer"><p data-i18n="howTip">Есть особая идея или срочный заказ? Напиши нам, обсудим, что возможно.</p><a href="https://t.me/takto_order" target="_blank" rel="noopener" class="button primary" data-i18n="howContact">Обсудить в Telegram</a></div>
+</section>
 <aside class="note"><strong data-i18n="special">Не нашёл нужное?</strong><p data-i18n="specialDesc">Напиши в Telegram, если нужен другой размер, тираж, своё фото или индивидуальный дизайн.</p><div class="note-actions"><a href="https://t.me/takto_order" class="button primary" target="_blank" rel="noopener" data-i18n="discuss">Обсудить заказ в Telegram</a><a href="https://www.instagram.com/taktto.uz/" class="button secondary" target="_blank" rel="noopener">Instagram</a></div><p class="fine" data-i18n="priceNote">Цены на позиции с пометкой «Новинка» предварительные. Уточним наличие материалов, формат, итоговую цену и срок до подтверждения заказа. Фото и визуализации — примеры оформления.</p></aside>
 <section class="takto-play" id="takto-play" aria-labelledby="play-title">
  <div class="play-copy">
@@ -1747,6 +1809,28 @@ $('query').addEventListener('input',e=>{search=e.target.value;active='all';$('cl
 $('clear').onclick=()=>{$('query').value='';search='';$('clear').hidden=true;render();$('query').focus()};
 $('open-cart').onclick=()=>{renderCart();$('cart').showModal()};$('close-cart').onclick=()=>$('cart').close();$('cart').addEventListener('click',e=>{if(e.target===$('cart')){const b=$('cart').getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)$('cart').close()}});
 $('copy-order').onclick=async()=>{const value=orderText();try{await navigator.clipboard.writeText(value);$('copy-status').textContent=t('copied')}catch{const field=el('textarea');field.value=value;field.setAttribute('readonly','');field.style.width='100%';field.style.minHeight='140px';$('copy-status').replaceChildren(el('p',null,t('copyFallback')),field);field.focus();field.select()}};
+Object.assign(window.TAKTO_UI.ru,{
+ howLink:'Как заказать и получить',
+ howKicker:'ИНФОРМАЦИЯ',howTitle:'Как заказать и получить.',howIntro:'От идеи до готового подарка. Всё обсуждаем напрямую в Telegram, без сложного оформления.',
+ howStep1:'Выбери подарок',howStep1Desc:'Найди в каталоге нужные товары, нажми «+» и укажи количество.',
+ howStep2:'Отправь заявку',howStep2Desc:'Открой «Моя заявка», отправь её в Telegram. Пришли фото, текст или свою идею.',
+ howStep3:'Согласуй детали',howStep3Desc:'Уточним дизайн, итоговую цену, срок изготовления и условия оплаты.',
+ howStep4:'Получи заказ',howStep4Desc:'Согласуем удобный способ получения и время, когда заказ будет готов.',
+ howDelivery:'Доставка и получение',howDeliveryDesc:'Укажи город, район и желаемую дату в Telegram. Уточним доступный способ получения, стоимость доставки и время до подтверждения заказа.',
+ howPayment:'Оплата и сроки',howPaymentDesc:'Изделия делаем под заказ. Срок зависит от объёма и сложности. Итоговую сумму и способ оплаты согласуем с тобой заранее.',
+ howTip:'Есть особая идея или срочный заказ? Напиши нам, обсудим, что возможно.',howContact:'Обсудить в Telegram'
+});
+Object.assign(window.TAKTO_UI.uz,{
+ howLink:'Qanday buyurtma berish va olish mumkin?',
+ howKicker:'MA’LUMOT',howTitle:'Buyurtma berish va olish.',howIntro:'G‘oyadan tayyor sovg‘agacha. Barcha tafsilotlarni bevosita Telegram orqali kelishamiz.',
+ howStep1:'Sovg‘ani tanlang',howStep1Desc:'Katalogdan kerakli mahsulotlarni toping, «+» tugmasini bosing va sonini belgilang.',
+ howStep2:'So‘rov yuboring',howStep2Desc:'«Mening buyurtmam» bo‘limidan so‘rovni Telegram orqali yuboring. Surat, matn yoki g‘oyangizni jo‘nating.',
+ howStep3:'Tafsilotlarni kelishing',howStep3Desc:'Dizayn, yakuniy narx, tayyorlash muddati va to‘lov shartlarini aniqlashtiramiz.',
+ howStep4:'Buyurtmani oling',howStep4Desc:'Buyurtmani olish usuli va tayyor bo‘lish vaqtini kelishamiz.',
+ howDelivery:'Yetkazib berish va olish',howDeliveryDesc:'Telegram orqali shahar, tuman va kerakli sanani ko‘rsating. Buyurtmani tasdiqlashdan oldin olish usuli, yetkazib berish narxi va vaqtini aniqlashtiramiz.',
+ howPayment:'To‘lov va muddatlar',howPaymentDesc:'Mahsulotlarni buyurtma asosida tayyorlaymiz. Muddat hajm va murakkablikka bog‘liq. Yakuniy summa va to‘lov usulini oldindan kelishamiz.',
+ howTip:'Alohida g‘oyangiz yoki shoshilinch buyurtmangiz bormi? Bizga yozing, imkoniyatlarni muhokama qilamiz.',howContact:'Telegramda muhokama qilish'
+});
 applyStatic();render();
 
 document.getElementById("hero-image").src=window.TAKTO_ASSETS["gift-sets-photo.webp"];
@@ -1838,6 +1922,16 @@ document.getElementById("hero-image").src=window.TAKTO_ASSETS["gift-sets-photo.w
  function queueProgress(){if(!pending){pending=true;requestAnimationFrame(updateProgress)}}
  window.addEventListener('scroll',queueProgress,{passive:true});window.addEventListener('resize',queueProgress);document.addEventListener('toggle',queueProgress,true);queueProgress();
  document.getElementById('catalog-list')?.addEventListener('click',e=>{const b=e.target.closest('button.add');if(!b||reduced())return;b.classList.remove('takto-pop');void b.offsetWidth;b.classList.add('takto-pop')});
+})();
+;(() => {
+ if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || typeof IntersectionObserver !== 'function') return;
+ const steps=[...document.querySelectorAll('.how-step')];
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add('how-in');observer.unobserve(entry.target)}
+  })
+ },{threshold:.14});
+ steps.forEach((step,i)=>{step.style.setProperty('--how-delay',i*55+'ms');observer.observe(step)});
 })();
 </script>
 </body></html>
