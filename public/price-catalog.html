@@ -473,6 +473,17 @@ body{overflow-x:clip}
 }
 @media(max-width:360px){.how-quick-btn span{font-size:11px}.how-quick-body .how-step p{font-size:12.5px}}
 @media(prefers-reduced-motion:reduce){.how-quick-btn,.how-quick-btn:hover,.how-quick-btn:active,.how-pop-close:hover{transform:none}}
+
+/* Bottom sheet: slide from beyond the lower viewport, never from above. */
+.how-quick-body{top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translate(-50%,0);max-height:calc(100vh - 42px);max-height:calc(100dvh - 42px - env(safe-area-inset-bottom,0px));box-shadow:0 -20px 60px rgba(37,39,20,.21),0 4px 12px rgba(37,39,20,.10);will-change:transform,opacity}
+.how-quick-body[data-sheet-motion="opening"]{animation:takto-sheet-up .48s cubic-bezier(.18,.83,.24,1) both}
+.how-quick-body[data-sheet-motion="closing"]{animation:takto-sheet-down .30s cubic-bezier(.4,0,.7,.3) both;pointer-events:none}
+.how-quick-body[data-sheet-motion="switching"] .how-panel:not([hidden]){animation:takto-sheet-switch .25s cubic-bezier(.16,1,.3,1) both}
+@keyframes takto-sheet-up{0%{transform:translate(-50%,calc(100% + 28px));opacity:.88}100%{transform:translate(-50%,0);opacity:1}}
+@keyframes takto-sheet-down{0%{transform:translate(-50%,0);opacity:1}100%{transform:translate(-50%,calc(100% + 28px));opacity:.7}}
+@keyframes takto-sheet-switch{from{opacity:.35;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(max-width:650px){.how-quick-body{top:auto;bottom:0;width:100%;max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);border-radius:22px 22px 0 0;padding:15px 15px calc(15px + env(safe-area-inset-bottom,0px));box-shadow:0 -18px 48px rgba(37,39,20,.23)}}
+@media(prefers-reduced-motion:reduce){.how-quick-body[data-sheet-motion]{animation:none!important}.how-quick-body[data-sheet-motion="switching"] .how-panel{animation:none!important}}
 </style><link rel="canonical" href="https://takto.uz/price">
 
 
@@ -2015,30 +2026,33 @@ document.getElementById("hero-image").src=window.TAKTO_ASSETS["gift-sets-photo.w
  const section=document.getElementById('how-order'),body=document.getElementById('how-quick-body'),title=document.getElementById('how-pop-title'),closeButton=document.getElementById('how-pop-close');if(!section||!body||!title||!closeButton)return;
  const buttons=[...section.querySelectorAll('[data-how-open]')],panels=[...section.querySelectorAll('[data-how-panel]')];
  const reduce=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- let active=null,animation=null,startY=0,ignoreScrollUntil=0,opener=null;
- function stopAnimation(){if(animation){animation.cancel();animation=null}}
+ let active=null,motionTimer=null,finishMotion=null,startY=0,ignoreScrollUntil=0,opener=null;
+ function stopMotion(){clearTimeout(motionTimer);motionTimer=null;finishMotion=null;delete body.dataset.sheetMotion}
+ function runMotion(kind,finish=()=>{}){
+  stopMotion();
+  if(reduce()){finish();return}
+  body.dataset.sheetMotion=kind;
+  const ms=kind==='opening'?480:kind==='closing'?300:250;
+  finishMotion=()=>{stopMotion();finish()};
+  motionTimer=setTimeout(()=>finishMotion?.(),ms+60);
+ }
+ body.addEventListener('animationend',e=>{if(e.target===body&&((body.dataset.sheetMotion==='opening'&&e.animationName==='takto-sheet-up')||(body.dataset.sheetMotion==='closing'&&e.animationName==='takto-sheet-down')))finishMotion?.()});
  function close(restoreFocus=false){
   if(!active)return;
   active=null;buttons.forEach(b=>b.setAttribute('aria-expanded','false'));
-  const focused=body.contains(document.activeElement);stopAnimation();
-  function finish(){if(active)return;body.hidden=true;panels.forEach(p=>p.hidden=true);if(restoreFocus||(focused&&window.scrollY===startY))opener?.focus({preventScroll:true})}
-  if(reduce()||!body.animate){finish();return}
-  const a=body.animate([{opacity:1,transform:'translate(-50%,0) scale(1)'},{opacity:0,transform:'translate(-50%,-14px) scale(.985)'}],{duration:180,easing:'cubic-bezier(.4,0,.6,1)',fill:'both'});animation=a;
-  a.finished.then(()=>{if(animation===a){animation=null;finish();a.cancel()}},()=>{})
+  const focused=body.contains(document.activeElement);
+  runMotion('closing',()=>{if(active)return;body.hidden=true;panels.forEach(p=>p.hidden=true);if(restoreFocus||(focused&&window.scrollY===startY))opener?.focus({preventScroll:true})});
  }
  function choose(name,toggle=true,fromHash=false){
-  const button=buttons.find(b=>b.dataset.howOpen===name);
-  if(!button)return;
+  const button=buttons.find(b=>b.dataset.howOpen===name);if(!button)return;
   if(toggle&&active===name){close(true);return}
-  const switching=!!active&&!body.hidden;stopAnimation();active=name;opener=button;
+  if(!toggle&&active===name&&!body.hidden)return;
+  const switching=!!active&&!body.hidden;stopMotion();active=name;opener=button;
   buttons.forEach(b=>b.setAttribute('aria-expanded',String(b===button)));
   panels.forEach(p=>p.hidden=p.dataset.howPanel!==name);
   const label=button.querySelector('[data-i18n]');title.dataset.i18n=label.dataset.i18n;title.textContent=label.textContent;
   body.hidden=false;body.scrollTop=0;startY=window.scrollY;ignoreScrollUntil=fromHash?performance.now()+850:0;
-  if(!reduce()&&body.animate&&!switching){
-   const a=body.animate([{opacity:0,transform:'translate(-50%,-17px) scale(.97)'},{opacity:1,transform:'translate(-50%,0) scale(1)'}],{duration:330,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'});animation=a;
-   a.finished.then(()=>{if(animation===a){animation=null;a.cancel()}},()=>{})
-  }
+  runMotion(switching?'switching':'opening');
  }
  buttons.forEach(b=>b.addEventListener('click',()=>choose(b.dataset.howOpen)));
  closeButton.addEventListener('click',()=>close(true));
