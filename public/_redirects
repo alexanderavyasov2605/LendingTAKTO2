@@ -1,3 +1,5 @@
+# Temporary storefront homepage; keep all existing routes and QR pages
+/ /price-catalog 302
 # Isolated Instagram price catalog
 /price /price-catalog.html 200
 /price/ /price-catalog.html 200
