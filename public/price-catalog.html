@@ -264,6 +264,59 @@ dialog{border-radius:17px}
 dialog[open]{animation:takto-dialog .2s cubic-bezier(.2,.75,.3,1) both}
 @keyframes takto-dialog{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.category.reveal-pending{opacity:1;transform:none}.category.reveal-in,.hero-copy,.hero-pic,.cartbar:not([hidden]),dialog[open]{animation:none!important;opacity:1}.category.reveal-in{transform:none}}
+
+/* TAKTO motion 02 — alternating entrances and editorial price lists. */
+body{overflow-x:clip}
+.category{--slide-x:-48px;--slide-y:9px}
+.category:nth-child(even){--slide-x:48px}
+.category.reveal-pending{opacity:0;transform:translate(var(--slide-x),var(--slide-y)) scale(.985)}
+.category.reveal-pending:focus-within{opacity:1;transform:none}
+.category.reveal-in{animation:takto-sides .64s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--reveal-delay,0ms)}
+@keyframes takto-sides{0%{opacity:0;transform:translate(var(--slide-x),var(--slide-y)) scale(.985)}100%{opacity:1;transform:none}}
+.hero-copy{--slide-x:-36px;--slide-y:8px;animation:takto-sides .68s cubic-bezier(.16,1,.3,1) both}
+.hero-pic{--slide-x:36px;--slide-y:8px;animation:takto-sides .72s .08s cubic-bezier(.16,1,.3,1) both}
+.category-head .thumb img{transition:transform .45s cubic-bezier(.16,1,.3,1)}
+@media(hover:hover){.category-head:hover .thumb img{transform:scale(1.06)}}
+.category-head>.chev{background:rgba(255,255,255,.38);transition:transform .3s cubic-bezier(.2,.8,.2,1),background .2s}
+.category[open]>.category-head>.chev{background:var(--yellow)}
+/* Visually distinct, easy-to-scan group headers and readable product rows. */
+.cat-content{display:grid;gap:8px;padding-top:4px}
+.group{border:1px solid #d8c9b5;border-radius:13px;background:#fbf5ed;overflow:hidden}
+.group>summary{padding:11px 13px;min-height:48px;background:#f2e6d7;gap:10px;font-size:15px}
+.group[open]>summary{background:#eadcc7}
+.group .g-count{font-size:11px;background:#faf2e6;border-radius:99px;padding:4px 7px;color:#5e5745;font-variant-numeric:tabular-nums}
+.group-body{padding:0 12px}
+.product{border-top:1px solid #e5dacb;min-height:59px;padding:10px 2px;gap:12px}
+.product:first-child{border-top:0}
+.p-name{font-weight:600;flex:1}
+.p-price{font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+.add{border-color:#c8bca7;background:#f5e9d7;border-radius:12px;width:40px;height:40px;flex-basis:40px}
+.add.in-cart{background:var(--ink)}
+.product:nth-child(2){--row-delay:22ms}
+.product:nth-child(3){--row-delay:44ms}
+.product:nth-child(4){--row-delay:66ms}
+.product:nth-child(5){--row-delay:88ms}
+.product:nth-child(6){--row-delay:110ms}
+.product:nth-child(n+7){--row-delay:132ms}
+.category[data-motion="opening"] .group[open] .product,.group[data-motion="opening"] .product{animation:takto-list-in .25s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--row-delay,0ms)}
+@keyframes takto-list-in{from{opacity:.25;transform:translateY(9px)}to{opacity:1;transform:none}}
+.search:focus-within{outline:2px solid #887944;outline-offset:2px}
+@media(max-width:650px){
+ .category{--slide-x:-36px}
+ .category:nth-child(even){--slide-x:36px}
+ .category:nth-child(even)>.category-head{grid-template-areas:"photo copy" "photo chev";grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}
+ .category:nth-child(even)>.category-head .cat-copy{padding-left:14px;padding-right:10px}
+ .category:nth-child(even)>.category-head>.chev{margin-left:14px}
+ .group>summary{padding-inline:10px;gap:6px}
+ .group-body{padding-inline:9px}
+ .product{gap:8px}
+ .p-name,.p-price{font-size:13.5px}
+ .add{width:38px;height:38px;flex-basis:38px}
+}
+@media(prefers-reduced-motion:reduce){
+ .category.reveal-pending,.category.reveal-in,.hero-copy,.hero-pic{opacity:1;transform:none;animation:none!important}
+ .category[data-motion="opening"] .product,.group[data-motion="opening"] .product{animation:none!important}
+}
 </style><link rel="canonical" href="https://takto.uz/price">
 
 
@@ -1552,7 +1605,7 @@ async function expandAnimated(detail,open){
  const to=open?body.scrollHeight:0;
  detail.dataset.motion=open?'opening':'closing';
  body.style.overflow='hidden';
- const anim=body.animate([{height:from+'px',opacity:from>0?1:.15},{height:to+'px',opacity:open?1:.12}],{duration:open?300:230,easing:open?'cubic-bezier(.2,.8,.25,1)':'cubic-bezier(.4,0,.6,1)',fill:'both'});
+ const anim=body.animate([{height:from+'px',opacity:from>0?1:.15},{height:to+'px',opacity:open?1:.12}],{duration:open?390:230,easing:open?'cubic-bezier(.2,.8,.25,1)':'cubic-bezier(.4,0,.6,1)',fill:'both'});
  transitions.set(detail,anim);
  try{await anim.finished}catch{}
  if(transitions.get(detail)!==anim)return;
