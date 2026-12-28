@@ -317,6 +317,54 @@ body{overflow-x:clip}
  .category.reveal-pending,.category.reveal-in,.hero-copy,.hero-pic{opacity:1;transform:none;animation:none!important}
  .category[data-motion="opening"] .product,.group[data-motion="opening"] .product{animation:none!important}
 }
+
+/* TAKTO. PLAY — optional, offline-friendly mini-game below the catalogue */
+.takto-scroll-progress{height:3px;position:fixed;z-index:8;inset:0 0 auto;pointer-events:none;background:linear-gradient(90deg,#d8a731,#ffdd68);transform:scaleX(0);transform-origin:left;will-change:transform}
+.takto-play{position:relative;isolation:isolate;overflow:hidden;margin-top:24px;padding:clamp(21px,4vw,48px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,4vw,48px);align-items:center;background:#303800;color:#f4ebdc;border-radius:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.play-copy{min-width:0}
+.play-kicker{font-size:12px;font-weight:800;letter-spacing:.12em;color:#ffdd68;margin-bottom:14px}
+.takto-play h2{font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,5.6vw,76px);line-height:.91;letter-spacing:-.06em;margin:0 0 19px;font-weight:800}
+.takto-play h2 span{color:#ffdd68}
+#play-description{font-size:15px;line-height:1.52;max-width:330px;color:#e6dfc9;margin-bottom:20px}
+.play-stats{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.play-stats span{border:1px solid rgba(244,235,220,.24);padding:6px 11px;border-radius:999px}
+.play-track{height:5px;margin-top:12px;max-width:250px;background:rgba(244,235,220,.22);border-radius:100px;overflow:hidden}
+.play-track span{height:100%;width:0;display:block;background:#ffdd68;transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.play-reset{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #dccfb5;border-radius:999px;padding:10px 14px;background:transparent;color:#f4ebdc;font-weight:700;font-size:14px;margin-top:17px;min-height:44px;transition:background .2s,color .2s}
+.play-reset:hover{background:#f4ebdc;color:#303800}
+.play-reset span{font-size:19px;line-height:1;transition:transform .35s}
+.play-reset:active span{transform:rotate(180deg)}
+.play-stage{position:relative;min-width:0}
+.play-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(7px,1.4vw,14px);perspective:900px}
+.play-card{padding:0;border:0;background:none;color:#303800;aspect-ratio:1/1.05;position:relative;display:block;min-width:0;perspective:650px;cursor:pointer;-webkit-tap-highlight-color:transparent;outline-offset:4px}
+.play-card:focus-visible{outline:3px solid #ffdd68}
+.play-inner{display:block;width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.16,.8,.2,1)}
+.play-card.is-open .play-inner,.play-card.is-matched .play-inner{transform:rotateY(180deg)}
+.play-back,.play-front{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;border-radius:13px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.play-back{background:#e9b738;background-image:repeating-linear-gradient(135deg,transparent 0,transparent 12px,rgba(48,56,0,.06) 13px,transparent 14px);box-shadow:inset 0 0 0 1px rgba(37,41,16,.22);gap:4px;transition:filter .18s}
+.play-back strong{font-family:Anton,Impact,sans-serif;font-size:clamp(17px,3vw,34px);font-weight:400;letter-spacing:-.035em}
+.play-back small{font-size:clamp(10px,1.2vw,12px);letter-spacing:.16em;font-weight:800}
+.play-front{background:#f4ebdc;transform:rotateY(180deg);justify-content:flex-end;box-shadow:inset 0 0 0 1px rgba(37,41,16,.18)}
+.play-front img{position:absolute;inset:0 0 26px;width:100%;height:calc(100% - 26px);object-fit:cover}
+.play-front-label{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:100%;padding:5px 3px;min-height:26px;text-align:center;font-size:clamp(10px,1.4vw,13px);font-weight:800;line-height:1.1;background:#f4ebdc}
+.play-card.is-matched .play-front{box-shadow:inset 0 0 0 3px #ffdd68}
+.play-card.is-matched .play-front-label{background:#ffdd68}
+.play-card.is-matched{cursor:default}
+.play-card.bingo{animation:play-bingo .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes play-bingo{0%,100%{transform:scale(1)}55%{transform:scale(1.045)}}
+.play-card:not(.is-open):not(.is-matched):hover .play-back{filter:brightness(1.06)}
+.play-card:not(.is-matched):active{transform:scale(.97)}
+.play-status{min-height:24px;margin-top:13px;font-size:14px;font-weight:600;line-height:1.35}
+.play-done{display:inline-flex;font-size:14px;color:#303800;background:#ffdd68;border-radius:999px;padding:10px 15px;font-weight:800;margin-top:8px;min-height:42px;align-items:center}
+.play-confetti{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:3}
+.play-confetti i{position:absolute;left:50%;top:48%;height:9px;width:7px;border-radius:2px;background:var(--particle);opacity:0;animation:takto-celebrate .9s cubic-bezier(.13,.75,.3,1) both}
+@keyframes takto-celebrate{0%{opacity:1;transform:translate(0,0) rotate(0)}80%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--spin))}}
+.hero h1:after{transform-origin:left;animation:takto-underline .7s .22s cubic-bezier(.16,1,.3,1) both}
+@keyframes takto-underline{from{transform:scaleX(0) rotate(-2deg)}to{transform:scaleX(1) rotate(-2deg)}}
+.add.takto-pop{animation:takto-added .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes takto-added{0%,100%{transform:scale(1)}40%{transform:scale(1.18)}}
+@media(max-width:650px){.takto-play{grid-template-columns:1fr;padding:22px 17px;gap:19px;border-radius:19px}.takto-play h2{font-size:46px}.play-kicker{margin-bottom:10px}.takto-play h2{margin-bottom:12px}#play-description{margin-bottom:13px}.play-reset{margin-top:12px}.play-board{gap:9px}.play-back,.play-front{border-radius:10px}.play-card{aspect-ratio:1/1.08}.play-back strong{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.play-inner,.play-track span{transition:none}.play-card.bingo,.play-confetti i,.hero h1:after,.add.takto-pop{animation:none!important}.play-confetti{display:none}}
 </style><link rel="canonical" href="https://takto.uz/price">
 
 
@@ -429,6 +477,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <div class="controls"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="query" type="search" placeholder="Найти товар..." data-i18n-placeholder="searchPlaceholder" autocomplete="off" aria-label="Найти товар" data-i18n-aria="searchLabel"><button id="clear" type="button" aria-label="Очистить поиск" data-i18n-aria="clearSearch" hidden>×</button></label><nav class="chips" id="chips" aria-label="Категории" data-i18n-aria="categories"></nav><div id="search-status" role="status" aria-live="polite"></div></div>
 <div class="catalog" id="catalog-list"></div>
 <aside class="note"><strong data-i18n="special">Не нашёл нужное?</strong><p data-i18n="specialDesc">Напиши в Telegram, если нужен другой размер, тираж, своё фото или индивидуальный дизайн.</p><div class="note-actions"><a href="https://t.me/takto_order" class="button primary" target="_blank" rel="noopener" data-i18n="discuss">Обсудить заказ в Telegram</a><a href="https://www.instagram.com/taktto.uz/" class="button secondary" target="_blank" rel="noopener">Instagram</a></div><p class="fine" data-i18n="priceNote">Цены на позиции с пометкой «Новинка» предварительные. Уточним наличие материалов, формат, итоговую цену и срок до подтверждения заказа. Фото и визуализации — примеры оформления.</p></aside>
+<section class="takto-play" id="takto-play" aria-labelledby="play-title">
+ <div class="play-copy">
+  <p class="play-kicker" id="play-kicker">TAKTO. / ИГРА</p>
+  <h2 id="play-title">Собери<br>подарок<span>.</span></h2>
+  <p id="play-description">Найди три пары любимых подарков. Переворачивай карточки и запоминай, что внутри.</p>
+  <div class="play-stats"><span id="play-pairs">Пары: 0 / 3</span><span id="play-moves">Ходы: 0</span></div>
+  <div class="play-track" aria-hidden="true"><span id="play-fill"></span></div>
+  <button id="play-reset" class="play-reset" type="button">Перемешать заново <span aria-hidden="true">↻</span></button>
+ </div>
+ <div class="play-stage">
+  <div class="play-board" id="play-board" role="group" aria-label="Карточки игры"></div>
+  <p class="play-status" id="play-status" role="status" aria-live="polite">Открой любую карточку.</p>
+  <a class="play-done" href="#catalog" id="play-done" hidden>Выбрать настоящий подарок</a>
+  <div class="play-confetti" id="play-confetti" aria-hidden="true"></div>
+ </div>
+</section>
 </main>
 <footer class="wrap footer"><strong>TAKTO<span>.</span></strong><p data-i18n="footer">Подарки со смыслом. Ташкент.</p><a href="https://www.instagram.com/taktto.uz/" target="_blank" rel="noopener">@taktto.uz</a><a href="https://t.me/takto_order" target="_blank" rel="noopener">@takto_order</a></footer>
 <div class="cartbar" id="cartbar" hidden><div><b id="cart-label">В заявке: 0</b><span id="cart-preview"></span></div><button class="button primary" id="open-cart" data-i18n="myOrder">Моя заявка</button></div>
@@ -1686,5 +1750,94 @@ $('copy-order').onclick=async()=>{const value=orderText();try{await navigator.cl
 applyStatic();render();
 
 document.getElementById("hero-image").src=window.TAKTO_ASSETS["gift-sets-photo.webp"];
+;(() => {
+ 'use strict';
+ const $p=id=>document.getElementById(id);
+ const words={
+  ru:{kicker:'TAKTO. / ИГРА',title:'Собери',title2:'подарок',desc:'Найди три пары любимых подарков. Переворачивай карточки и запоминай, что внутри.',pairs:'Пары',moves:'Ходы',reset:'Перемешать заново',board:'Карточки игры',pick:'Открой любую карточку.',second:'Найди вторую такую же.',match:'Пара найдена!',miss:'Не совпало. Попробуй ещё!',win:'Подарок собран! Все три пары найдены.',done:'Выбрать настоящий подарок',card:'Карточка',matched:'пара найдена',names:['Наборы','Сладости','Стикеры']},
+  uz:{kicker:'TAKTO. / O‘YIN',title:'Sovg‘a',title2:'yig‘ing',desc:'Uchta bir xil sovg‘a juftligini toping. Kartalarni ochib, ichidagini eslab qoling.',pairs:'Juftliklar',moves:'Urinishlar',reset:'Qayta aralashtirish',board:'O‘yin kartalari',pick:'Istalgan kartani oching.',second:'Xuddi shunday ikkinchi kartani toping.',match:'Juftlik topildi!',miss:'Mos kelmadi. Yana urinib ko‘ring!',win:'Sovg‘a tayyor! Uchala juftlik topildi.',done:'Haqiqiy sovg‘ani tanlash',card:'Karta',matched:'juftlik topildi',names:['To‘plamlar','Shirinliklar','Stikerlar']}
+ };
+ const imgs=['gift-sets-photo.webp','sweets-photo.webp','stickers-photo.webp'];
+ const lang=()=>document.documentElement.lang.startsWith('uz')?'uz':'ru';
+ const w=()=>words[lang()];
+ const reduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const game=$p('takto-play'),board=$p('play-board');
+ if(!game||!board)return;
+ function fresh(rng=Math.random){
+  const deck=[0,0,1,1,2,2];
+  for(let i=deck.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
+  return {deck,open:[],matched:new Set(),moves:0,status:'pick',locked:false};
+ }
+ function turn(s,i){
+  if(s.locked||s.matched.has(i)||s.open.includes(i)||i<0||i>=s.deck.length)return 'ignore';
+  s.open.push(i);
+  if(s.open.length===1){s.status='second';return 'first'}
+  s.moves++;
+  if(s.deck[s.open[0]]===s.deck[s.open[1]]){
+   s.open.forEach(n=>s.matched.add(n));s.open=[];
+   s.status=s.matched.size===6?'win':'match';return s.status
+  }
+  s.status='miss';s.locked=true;return 'miss'
+ }
+ function closeMiss(s){s.open=[];s.locked=false}
+ let state=fresh(),timer=null,celebrateTimer=null,cards=[];
+ function node(tag,cls,value){const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n}
+ function build(){
+  board.replaceChildren();
+  cards=state.deck.map((kind,i)=>{
+   const b=node('button','play-card');b.type='button';const inner=node('span','play-inner');
+   const back=node('span','play-back');back.setAttribute('aria-hidden','true');back.append(node('strong',null,'TAKTO.'),node('small',null,'PLAY'));
+   const front=node('span','play-front');front.setAttribute('aria-hidden','true');const im=node('img');im.alt='';im.loading='lazy';im.src=window.TAKTO_ASSETS?.[imgs[kind]]||'assets/'+imgs[kind];const label=node('span','play-front-label',w().names[kind]);front.append(im,label);inner.append(back,front);b.append(inner);
+   b.onclick=()=>pick(i);board.append(b);return b
+  })
+ }
+ function refresh(){
+  const t=w();$p('play-kicker').textContent=t.kicker;
+  $p('play-title').replaceChildren(document.createTextNode(t.title),document.createElement('br'),document.createTextNode(t.title2),node('span',null,'.'));
+  $p('play-description').textContent=t.desc;
+  $p('play-pairs').textContent=t.pairs+': '+state.matched.size/2+' / 3';
+  $p('play-moves').textContent=t.moves+': '+state.moves;
+  $p('play-fill').style.width=(state.matched.size/6*100)+'%';
+  $p('play-reset').replaceChildren(document.createTextNode(t.reset+' '),node('span',null,'↻'));
+  $p('play-reset').lastChild.setAttribute('aria-hidden','true');
+  board.setAttribute('aria-label',t.board);
+  $p('play-status').textContent=t[state.status];
+  $p('play-done').textContent=t.done;$p('play-done').hidden=state.status!=='win';
+  cards.forEach((b,i)=>{
+   const match=state.matched.has(i),open=state.open.includes(i);
+   b.classList.toggle('is-open',open);b.classList.toggle('is-matched',match);
+   b.setAttribute('aria-pressed',String(open||match));b.setAttribute('aria-disabled',String(match||state.locked));
+   b.setAttribute('aria-label',t.card+' '+(i+1)+(open||match?', '+t.names[state.deck[i]]:'')+(match?', '+t.matched:''));
+   b.querySelector('.play-front-label').textContent=t.names[state.deck[i]];
+  })
+ }
+ function celebrate(){
+  const box=$p('play-confetti');if(reduced())return;
+  clearTimeout(celebrateTimer);box.replaceChildren();
+  const colors=['#ffdd68','#9caed6','#99ba66','#f4ebdc','#ffa500'];
+  for(let i=0;i<20;i++){const n=node('i');const angle=(i/20)*Math.PI*2;const dist=68+(i%4)*27;n.style.setProperty('--dx',Math.round(Math.cos(angle)*dist)+'px');n.style.setProperty('--dy',Math.round(Math.sin(angle)*dist)+'px');n.style.setProperty('--spin',(i%2?320:-260)+'deg');n.style.setProperty('--particle',colors[i%colors.length]);n.style.animationDelay=(i%5*16)+'ms';box.append(n)}
+  celebrateTimer=setTimeout(()=>box.replaceChildren(),1100)
+ }
+ function pick(i){
+  const prior=[...state.open],result=turn(state,i);
+  if(result==='ignore')return;
+  refresh();
+  if(result==='miss'){
+   timer=setTimeout(()=>{closeMiss(state);refresh();timer=null},reduced()?500:850)
+  }else if(result==='match'||result==='win'){
+   [prior[0],i].forEach(n=>{cards[n]?.classList.add('bingo')});
+   if(result==='win')celebrate()
+  }
+ }
+ function reset(){clearTimeout(timer);clearTimeout(celebrateTimer);$p('play-confetti').replaceChildren();state=fresh();build();refresh()}
+ $p('play-reset').onclick=reset;
+ document.getElementById('lang-switch')?.addEventListener('click',()=>refresh());
+ build();refresh();
+ const progress=node('div','takto-scroll-progress');progress.setAttribute('aria-hidden','true');document.body.prepend(progress);
+ let pending=false;function updateProgress(){pending=false;const max=document.documentElement.scrollHeight-innerHeight;progress.style.transform='scaleX('+(max>0?Math.max(0,Math.min(1,scrollY/max)):0)+')'}
+ function queueProgress(){if(!pending){pending=true;requestAnimationFrame(updateProgress)}}
+ window.addEventListener('scroll',queueProgress,{passive:true});window.addEventListener('resize',queueProgress);document.addEventListener('toggle',queueProgress,true);queueProgress();
+ document.getElementById('catalog-list')?.addEventListener('click',e=>{const b=e.target.closest('button.add');if(!b||reduced())return;b.classList.remove('takto-pop');void b.offsetWidth;b.classList.add('takto-pop')});
+})();
 </script>
 </body></html>
