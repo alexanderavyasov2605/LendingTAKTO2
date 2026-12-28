@@ -167,6 +167,80 @@ dialog::backdrop{background:#202500aa}
  .category-head,.category[open]>.category-head{grid-template-columns:94px minmax(0,1fr) 24px;gap:10px}.cat-title{font-size:17px}.cat-meta{gap:4px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+/* The print-catalog direction: warm paper, generous typography, edge-to-edge products. */
+:root{--paper:#f3e9dc;--cream:#eee0d0;--ink:#252910;--green:#667b38;--yellow:#e9b738;--muted:#4f4b3d;--line:#cfc0ad;--subtle:#e9dbc8;--white:#f9f1e6}
+body{background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.12' filter='url(%23n)'/%3E%3C/svg%3E");background-size:160px}
+.top{background:transparent;border-bottom:0}
+.nav{min-height:76px;border-bottom:1px solid var(--line)}
+.brand strong,.footer strong{color:#1c1c16;font-size:36px}
+.brand strong span,.footer strong span{color:inherit}
+.brand small{letter-spacing:.12em;text-transform:none;font-size:13px;font-weight:500}
+.direct-tg{border-radius:28px}
+.lang-switch{border-radius:22px;overflow:hidden;border-color:#827a65}
+.lang-switch button[aria-pressed=true]{background:var(--ink)}
+.hero{position:relative;margin-top:21px;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:16px;min-height:370px;padding-bottom:22px;border-bottom:0;align-items:stretch}
+.hero-copy{padding:16px 0;position:relative}
+.eyebrow{font-size:13px;letter-spacing:.06em;color:var(--muted)}
+.hero h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(58px,6.35vw,96px);font-weight:800;line-height:.86;letter-spacing:-.075em;text-transform:uppercase;margin:18px 0 15px}
+.hero h1>span:last-child{color:var(--ink)}
+.hero h1:after{content:"";display:block;width:62%;height:6px;background:var(--yellow);border-radius:65% 20% 52% 18%;transform:rotate(-2deg);margin:19px 0 0}
+.hero-copy p{color:#26261e;font-size:18px;max-width:435px;line-height:1.48}
+.hero-pic{border-radius:23% 4% 4% 12% / 15% 4% 4% 13%;min-height:370px}
+.hero-pic img{object-position:50% 49%}
+.hero-buttons .button,.note-actions .button{border-radius:26px}
+.intro{margin:20px 0 14px;border-top:1px solid var(--line);padding-top:21px}
+.intro h2{font-family:Georgia,'Times New Roman',serif;font-size:clamp(37px,4vw,55px);letter-spacing:-.05em}
+.intro .kicker{display:none}
+.controls{background:var(--paper)}
+.search{border-radius:13px;background:#f8f1e6}
+.chips{gap:20px}.chip{font-size:14px}
+.catalog{gap:16px;align-items:stretch;padding-top:18px}
+.category{background:#e8d9c6;border:0;border-radius:19px}
+.category-head{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);grid-template-areas:"copy photo" "chev photo";grid-template-rows:minmax(0,1fr) auto;align-items:stretch;gap:0;min-height:236px;padding:0;height:100%}
+.thumb{grid-area:photo;width:100%;aspect-ratio:auto;min-height:236px;position:relative}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cat-copy{grid-area:copy;padding:20px 8px 5px 20px;align-self:start;display:flex;flex-direction:column;gap:5px}
+.cat-title{font-size:clamp(18px,1.7vw,25px);letter-spacing:-.045em;color:#25231d;line-height:1.07}
+.cat-desc{font-size:14px;color:#373329;line-height:1.32;margin:5px 0 8px}
+.cat-meta{margin-top:3px;display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.cat-meta strong{font-size:14px;font-weight:750;color:#27251c}
+.count{font-size:11px}
+.chev{grid-area:chev;align-self:end;margin:3px 0 15px 20px;border-color:#6f695a;border-radius:50%;width:30px;height:30px}
+.category[open]{grid-column:1/-1;background:#f7eee3}
+.category[open]>.category-head{height:auto;grid-template-areas:"photo copy chev";grid-template-columns:168px minmax(0,1fr) 32px;grid-template-rows:1fr;gap:20px;min-height:0;padding:14px}
+.category[open]>.category-head .thumb{grid-area:photo;min-height:0;aspect-ratio:1.12;border-radius:12px}
+.category[open]>.category-head .cat-copy{grid-area:copy;padding:0;align-self:center}
+.category[open]>.category-head>.chev{grid-area:chev;margin:0;align-self:center}
+.cat-content{padding:0 18px 17px}
+.group .chev{margin:0;border:0}
+.add,.qty button,.close{border-radius:8px}
+.note{background:var(--ink);color:var(--paper);border:0;padding:25px 24px;margin-top:28px;border-radius:10px 20px 13px 18px}
+.note p,.note .fine{color:var(--paper)}
+.note .primary{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+.note .secondary{border-color:var(--paper);color:var(--paper)}
+.note .secondary:hover{background:#474c27}
+.note strong{font-family:Georgia,'Times New Roman',serif;font-weight:700}
+.cartbar{border-radius:15px}
+dialog{border-radius:17px}
+@media(max-width:920px){.hero h1{font-size:clamp(51px,6.9vw,73px)}.hero-pic{min-height:310px}.category-head{min-height:215px}.thumb{min-height:215px}.cat-copy{padding:18px 8px 5px 17px}}
+@media(max-width:650px){
+ .nav{min-height:60px}.brand strong{font-size:30px}.brand small{font-size:12px}
+ .hero{grid-template-columns:1fr;gap:13px;min-height:0;padding-bottom:15px;margin-top:13px}
+ .hero-copy{padding:8px 0}.hero h1{font-size:clamp(48px,13vw,65px);margin:13px 0 11px;letter-spacing:-.065em}
+ .hero h1:after{margin-top:12px;height:5px;width:56%}
+ .hero-copy p{font-size:16px;line-height:1.45}.hero-buttons{margin-top:12px}
+ .hero-pic{min-height:0;height:auto;aspect-ratio:1.69;max-height:245px;border-radius:18% 4% 4% 9% / 13% 4% 4% 9%}
+ .intro{margin:8px 0 11px;padding-top:15px}.intro h2{font-size:37px}
+ .catalog{gap:12px;padding-top:12px}
+ .category-head,.category[open]>.category-head{grid-template-areas:"copy photo" "chev photo";grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-rows:minmax(0,1fr) auto;align-items:stretch;gap:0;min-height:178px;padding:0}
+ .thumb,.category[open]>.category-head .thumb{grid-area:photo;min-height:178px;aspect-ratio:auto;border-radius:0}
+ .cat-copy,.category[open]>.category-head .cat-copy{grid-area:copy;padding:14px 8px 4px 14px;align-self:start}
+ .cat-title{font-size:20px}.cat-desc{font-size:13px;line-height:1.28;margin:4px 0 5px}
+ .cat-meta strong{font-size:14px}.category-head .chev,.category[open]>.category-head>.chev{grid-area:chev;align-self:end;margin:2px 0 11px 14px;width:28px;height:28px}
+ .cat-content{padding:0 12px 12px}
+ .note{padding:20px 15px}
+}
+@media(max-width:390px){.cat-title{font-size:18px}.cat-copy,.category[open]>.category-head .cat-copy{padding:12px 6px 4px 12px}.cat-desc{font-size:13px}.hero h1{font-size:clamp(43px,12.6vw,53px)}}
 </style><link rel="canonical" href="https://takto.uz/price">
 
 
@@ -176,8 +250,8 @@ dialog::backdrop{background:#202500aa}
 <header class="top"><div class="wrap nav"><a class="brand" href="#" aria-label="ТАКТО — начало" data-i18n-aria="brandAria"><strong>ТАКТО<span>.</span></strong><small>studio</small></a><span class="city" data-i18n="city">Ташкент · UZ</span><a class="direct" href="https://www.instagram.com/taktto.uz/" target="_blank" rel="noopener">Instagram</a><a class="direct direct-tg" href="https://t.me/takto_order" target="_blank" rel="noopener">Telegram</a><div class="lang-switch" id="lang-switch" role="group" aria-label="Язык" data-i18n-aria="language"><button type="button" data-lang="ru" lang="ru" aria-label="Русский" aria-pressed="true">RU</button><button type="button" data-lang="uz" lang="uz" aria-label="O‘zbekcha" aria-pressed="false">UZ</button></div></div></header>
 <main class="wrap">
 <section class="hero" aria-labelledby="hero-title">
- <div class="hero-copy"><span class="eyebrow"><span class="dot"></span><span data-i18n="eyebrow">Студия персональных подарков</span></span><h1 id="hero-title"><span class="hero-line" data-i18n="hero1">Подарки</span><br><span class="hero-line" data-i18n="hero2">с историей</span><span>.</span></h1><p data-i18n="heroDesc">Фотобуки, персональные сладости, печать фотографий и подарочные наборы. Делаем на заказ в Ташкенте.</p><div class="hero-buttons"><a href="#catalog" class="button primary" data-i18n="browse">Смотреть каталог</a><a href="https://t.me/takto_order" target="_blank" rel="noopener" class="button secondary" data-i18n="writeTg">Написать в Telegram</a></div></div>
- <div class="hero-pic"><img id="hero-image" alt="Пример оформления фотобуков на пружине" data-i18n-alt="heroAlt"><div class="photo-tag" data-i18n="photoTag">Сделано с любовью ♡</div><span class="hero-sticker"><span data-i18n="sticker1">ТВОЁ.</span><br><span data-i18n="sticker2">НАВСЕГДА.</span></span></div>
+ <div class="hero-copy"><span class="eyebrow"><span class="dot"></span><span data-i18n="eyebrow">Студия персональных подарков</span></span><h1 id="hero-title"><span class="hero-line" data-i18n="hero1">Прайс-</span><br><span class="hero-line" data-i18n="hero2">каталог</span><span>.</span></h1><p data-i18n="heroDesc">Персональные подарки, печатная продукция и фирменные наборы. Сделаем на заказ в Ташкенте.</p><div class="hero-buttons"><a href="#catalog" class="button primary" data-i18n="browse">Смотреть каталог</a><a href="https://t.me/takto_order" target="_blank" rel="noopener" class="button secondary" data-i18n="writeTg">Написать в Telegram</a></div></div>
+ <div class="hero-pic"><img id="hero-image" alt="Пример оформления подарочного набора" data-i18n-alt="heroAlt"><div class="photo-tag" data-i18n="photoTag">Сделано с любовью ♡</div><span class="hero-sticker"><span data-i18n="sticker1">ТВОЁ.</span><br><span data-i18n="sticker2">НАВСЕГДА.</span></span></div>
 </section>
 <section class="intro" id="catalog"><div><p class="kicker" data-i18n="kicker">TAKTO. / АССОРТИМЕНТ</p><h2><span class="catalog-label" data-i18n="catalog">Каталог</span><span>.</span></h2></div><p class="intro-desc" data-i18n="intro">Выбери категорию, добавь нужные позиции и отправь заявку. Цены в сумах.</p></section>
 <div class="controls"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="query" type="search" placeholder="Найти товар..." data-i18n-placeholder="searchPlaceholder" autocomplete="off" aria-label="Найти товар" data-i18n-aria="searchLabel"><button id="clear" type="button" aria-label="Очистить поиск" data-i18n-aria="clearSearch" hidden>×</button></label><nav class="chips" id="chips" aria-label="Категории" data-i18n-aria="categories"></nav><div id="search-status" role="status" aria-live="polite"></div></div>
@@ -1294,13 +1368,13 @@ window.TAKTO_CATALOG = [
 window.TAKTO_UI = {
 ru:{
 title:'ТАКТО. — Каталог студии',description:'Персонализированные подарки, фотобуки, печать и декор TAKTO Studio в Ташкенте. Каталог с ценами.',
-brandAria:'ТАКТО — начало',language:'Язык',city:'Ташкент · UZ',eyebrow:'Студия персональных подарков',hero1:'Подарки',hero2:'с историей',heroDesc:'Фотобуки, персональные сладости, печать фотографий и подарочные наборы. Делаем на заказ в Ташкенте.',browse:'Смотреть каталог',writeTg:'Написать в Telegram',heroAlt:'Пример оформления фотобуков на пружине',photoTag:'Сделано с любовью ♡',sticker1:'ТВОЁ.',sticker2:'НАВСЕГДА.',kicker:'TAKTO. / АССОРТИМЕНТ',catalog:'Каталог',intro:'Выбери категорию, добавь нужные позиции и отправь заявку. Цены в сумах.',searchPlaceholder:'Найти товар...',searchLabel:'Найти товар',clearSearch:'Очистить поиск',categories:'Категории',special:'Не нашёл нужное?',specialDesc:'Напиши в Telegram, если нужен другой размер, тираж, своё фото или индивидуальный дизайн.',discuss:'Обсудить заказ в Telegram',priceNote:'Цены на позиции с пометкой «Новинка» предварительные. Уточним наличие материалов, формат, итоговую цену и срок до подтверждения заказа. Фото и визуализации — примеры оформления.',footer:'Подарки со смыслом. Ташкент.',
+brandAria:'ТАКТО — начало',language:'Язык',city:'Ташкент · UZ',eyebrow:'Студия персональных подарков',hero1:'Прайс-',hero2:'каталог',heroDesc:'Персональные подарки, печатная продукция и фирменные наборы. Сделаем на заказ в Ташкенте.',browse:'Смотреть каталог',writeTg:'Написать в Telegram',heroAlt:'Пример оформления подарочного набора',photoTag:'Сделано с любовью ♡',sticker1:'ТВОЁ.',sticker2:'НАВСЕГДА.',kicker:'TAKTO. / АССОРТИМЕНТ',catalog:'Каталог',intro:'Выбери категорию, добавь нужные позиции и отправь заявку. Цены в сумах.',searchPlaceholder:'Найти товар...',searchLabel:'Найти товар',clearSearch:'Очистить поиск',categories:'Категории',special:'Не нашёл нужное?',specialDesc:'Напиши в Telegram, если нужен другой размер, тираж, своё фото или индивидуальный дизайн.',discuss:'Обсудить заказ в Telegram',priceNote:'Цены на позиции с пометкой «Новинка» предварительные. Уточним наличие материалов, формат, итоговую цену и срок до подтверждения заказа. Фото и визуализации — примеры оформления.',footer:'Подарки со смыслом. Ташкент.',
 myOrder:'Моя заявка',orderKicker:'ТАКТО. / ЗАЯВКА',yourChoice:'Твой выбор',close:'Закрыть',estimate:'Ориентировочная сумма',sendTg:'Отправить в Telegram',copy:'Скопировать заявку',
 all:'Все',example:'Пример оформления: ',soon:'Скоро',from:'от ',request:'По запросу',count:' поз.',new:'Новинка',add:'Добавить: ',found:'Найдено: ',noResults:'Ничего не найдено. Попробуй другой запрос или выбери все категории.',currency:'сум',inOrder:'В заявке: ',extra:' + по запросу',decrease:'Уменьшить: ',increase:'Увеличить: ',empty:'Заявка пока пуста. Выбери товары в каталоге.',orderNote:'Это предварительная заявка, не оплата. ',newNote:'Цены на новинки уточняются. ',tgNote:'В Telegram проверь текст и нажми «Отправить».',longNote:' Заявка длинная: сначала скопируй её, затем открой Telegram.',orderGreeting:'Здравствуйте! Хочу заказать в TAKTO:',priceRequest:'цена по запросу',clarify:' (уточнить цену)',orderTotal:'Ориентировочно: ',orderEnd:'Подскажите, пожалуйста, срок и итоговую цену.',copied:'Скопировано. Вставь заявку в Telegram или Instagram.',copyFallback:'Выдели и скопируй текст заявки:'
 },
 uz:{
 title:'TAKTO. — Studiya katalogi',description:'Toshkentdagi TAKTO Studio: shaxsiy sovg‘alar, fotokitoblar, chop etish va bezaklar. Narxlar katalogi.',
-brandAria:'TAKTO — bosh sahifa',language:'Til',city:'Toshkent · UZ',eyebrow:'Shaxsiy sovg‘alar studiyasi',hero1:'Siz uchun',hero2:'sovg‘alar',heroDesc:'Fotokitoblar, shaxsiylashtirilgan shirinliklar, fotochop va sovg‘a to‘plamlari. Toshkentda buyurtma asosida tayyorlaymiz.',browse:'Katalogni ko‘rish',writeTg:'Telegramda yozish',heroAlt:'Prujinali fotokitob bezagi namunasi',photoTag:'Mehr bilan tayyorlangan ♡',sticker1:'SIZNIKI.',sticker2:'ABADIY.',kicker:'TAKTO. / ASSORTIMENT',catalog:'Katalog',intro:'Toifani tanlang, kerakli mahsulotlarni qo‘shing va so‘rov yuboring. Narxlar so‘mda.',searchPlaceholder:'Mahsulotni qidirish...',searchLabel:'Mahsulotni qidirish',clearSearch:'Qidiruvni tozalash',categories:'Toifalar',special:'Kerakli mahsulotni topmadingizmi?',specialDesc:'Boshqa o‘lcham, adad, o‘z suratingiz yoki individual dizayn kerak bo‘lsa, Telegramda yozing.',discuss:'Buyurtmani Telegramda muhokama qilish',priceNote:'«Yangilik» belgisi qo‘yilgan mahsulotlarning narxlari dastlabki. Buyurtmani tasdiqlashdan oldin materiallar mavjudligi, format, yakuniy narx va tayyorlash muddatini aniqlashtiramiz. Fotosuratlar va vizual namunalar — dizayn misollari.',footer:'Mazmunli sovg‘alar. Toshkent.',
+brandAria:'TAKTO — bosh sahifa',language:'Til',city:'Toshkent · UZ',eyebrow:'Shaxsiy sovg‘alar studiyasi',hero1:'Narxlar',hero2:'katalogi',heroDesc:'Shaxsiy sovg‘alar, bosma mahsulotlar va firma to‘plamlari. Toshkentda buyurtma asosida tayyorlaymiz.',browse:'Katalogni ko‘rish',writeTg:'Telegramda yozish',heroAlt:'Sovg‘a to‘plami dizayn namunasi',photoTag:'Mehr bilan tayyorlangan ♡',sticker1:'SIZNIKI.',sticker2:'ABADIY.',kicker:'TAKTO. / ASSORTIMENT',catalog:'Katalog',intro:'Toifani tanlang, kerakli mahsulotlarni qo‘shing va so‘rov yuboring. Narxlar so‘mda.',searchPlaceholder:'Mahsulotni qidirish...',searchLabel:'Mahsulotni qidirish',clearSearch:'Qidiruvni tozalash',categories:'Toifalar',special:'Kerakli mahsulotni topmadingizmi?',specialDesc:'Boshqa o‘lcham, adad, o‘z suratingiz yoki individual dizayn kerak bo‘lsa, Telegramda yozing.',discuss:'Buyurtmani Telegramda muhokama qilish',priceNote:'«Yangilik» belgisi qo‘yilgan mahsulotlarning narxlari dastlabki. Buyurtmani tasdiqlashdan oldin materiallar mavjudligi, format, yakuniy narx va tayyorlash muddatini aniqlashtiramiz. Fotosuratlar va vizual namunalar — dizayn misollari.',footer:'Mazmunli sovg‘alar. Toshkent.',
 myOrder:'Mening buyurtmam',orderKicker:'TAKTO. / BUYURTMA',yourChoice:'Tanlovingiz',close:'Yopish',estimate:'Taxminiy summa',sendTg:'Telegramga yuborish',copy:'Buyurtmani nusxalash',
 all:'Barchasi',example:'Dizayn namunasi: ',soon:'Tez orada',from:'',request:'Kelishiladi',count:' tur',new:'Yangilik',add:'Qo‘shish: ',found:'Topildi: ',noResults:'Hech narsa topilmadi. Boshqa so‘z bilan qidiring yoki barcha toifalarni tanlang.',currency:'so‘m',inOrder:'Buyurtmada: ',extra:' + kelishiladi',decrease:'Kamaytirish: ',increase:'Ko‘paytirish: ',empty:'Buyurtma hozircha bo‘sh. Katalogdan mahsulot tanlang.',orderNote:'Bu dastlabki buyurtma so‘rovi, to‘lov emas. ',newNote:'Yangi mahsulotlarning narxi aniqlashtiriladi. ',tgNote:'Telegramda matnni tekshiring va «Yuborish» tugmasini bosing.',longNote:' Buyurtma matni uzun: avval nusxalang, keyin Telegramni oching.',orderGreeting:'Assalomu alaykum! TAKTOdan buyurtma bermoqchiman:',priceRequest:'narxi kelishiladi',clarify:' (narxini aniqlashtiring)',orderTotal:'Taxminiy summa: ',orderEnd:'Iltimos, tayyorlash muddati va yakuniy narxini ayting.',copied:'Nusxalandi. Buyurtmani Telegram yoki Instagramga joylashtiring.',copyFallback:'Buyurtma matnini belgilang va nusxalang:'
 }};
@@ -1368,6 +1442,6 @@ $('open-cart').onclick=()=>{renderCart();$('cart').showModal()};$('close-cart').
 $('copy-order').onclick=async()=>{const value=orderText();try{await navigator.clipboard.writeText(value);$('copy-status').textContent=t('copied')}catch{const field=el('textarea');field.value=value;field.setAttribute('readonly','');field.style.width='100%';field.style.minHeight='140px';$('copy-status').replaceChildren(el('p',null,t('copyFallback')),field);field.focus();field.select()}};
 applyStatic();render();
 
-document.getElementById("hero-image").src=window.TAKTO_ASSETS["photobook.jpg"];
+document.getElementById("hero-image").src=window.TAKTO_ASSETS["gift-sets-photo.webp"];
 </script>
 </body></html>
