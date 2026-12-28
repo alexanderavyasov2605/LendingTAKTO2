@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#303800">
 <meta name="description" content="Персонализированные подарки, фотобуки, печать и декор TAKTO Studio в Ташкенте. Каталог с ценами.">
 <title>ТАКТО. — Каталог студии</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=takto-2027">
 <style>
 :root {
   --paper:#fbf8ef; --cream:#f4ebdc; --ink:#303800; --green:#57872a;
@@ -407,6 +408,33 @@ body{overflow-x:clip}
  .how-footer .button{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.how-step.how-in{animation:none!important}.how-step:hover{transform:none}}
+
+/* Compact information bar directly between hero and catalogue. */
+.how-quick.how-section{margin:0 0 12px;padding:15px 17px;background:#f8f0e4;border-radius:17px;scroll-margin-top:25px}
+.how-quick-head{display:grid;grid-template-columns:minmax(160px,.67fr) minmax(0,1.33fr);gap:18px;align-items:center}
+.how-quick-copy h2{font-size:20px;line-height:1.15;letter-spacing:-.04em;font-weight:850;color:#252910}
+.how-quick-copy p{font-size:13px;margin-top:4px;color:#5c5648;line-height:1.35}
+.how-quick-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.how-quick-btn{--quick-icon-bg:#f8f0e4;display:flex;align-items:center;justify-content:flex-start;gap:7px;min-height:50px;padding:9px 10px;border:1px solid #d8c9b5;border-radius:12px;background:#f8f0e4;color:#303800;font-size:13px;font-weight:800;line-height:1.2;text-align:left;transition:background .22s,border-color .22s,transform .2s}
+.how-quick-btn svg{width:20px;height:20px;flex:0 0 20px}
+.how-quick-btn span{min-width:0;overflow-wrap:normal}
+.how-quick-btn:hover,.how-quick-btn[aria-expanded=true]{--quick-icon-bg:#ffdd68;background:#ffdd68;border-color:#d6b548}
+.how-quick-btn:active{transform:scale(.985)}
+.how-arrow{margin-left:auto;flex:0 0 8px;width:8px;height:8px;border-bottom:1.7px solid currentColor;border-right:1.7px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .25s}
+.how-quick-btn[aria-expanded=true] .how-arrow{transform:translateY(2px) rotate(225deg)}
+.how-quick-body{padding-top:13px;margin-top:13px;border-top:1px solid #d8c9b5}
+.how-quick-body .how-panel:not([hidden]){animation:how-pop .35s cubic-bezier(.16,1,.3,1) both}
+@keyframes how-pop{from{opacity:.25;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.how-quick-body .how-info{grid-template-columns:1fr;padding:17px;background:#ede0ce}
+.how-quick-body #how-panel-delivery{background:#ffdd68}
+.how-quick-body #how-panel-payment{background:#e3e8cf}
+.how-quick .how-footer{margin-top:13px;padding-top:13px}
+/* Prevent long category labels from crossing the cover image. */
+.cat-title{overflow-wrap:anywhere}
+@media(max-width:760px){.how-quick-head{grid-template-columns:1fr;gap:10px}.how-quick-copy{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}.how-quick-copy p{margin-top:0}}
+@media(max-width:650px){.how-quick.how-section{padding:12px;margin:1px 0 9px;border-radius:14px;scroll-margin-top:15px}.how-quick-head{gap:9px}.how-quick-copy h2{font-size:18px}.how-quick-copy p{font-size:12px}.how-quick-actions{gap:6px}.how-quick-btn{min-height:70px;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:7px 4px;gap:4px;font-size:12px}.how-quick-btn svg{width:21px;height:21px;flex-basis:21px}.how-arrow{margin-left:0;flex:0 0 6px;width:6px;height:6px}.how-quick-body .how-info{padding:13px}.how-quick .how-footer{margin-top:12px}}
+@media(max-width:360px){.how-quick-btn{font-size:11px}.how-quick-copy p{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.how-quick-body .how-panel:not([hidden]){animation:none!important}}
 </style><link rel="canonical" href="https://takto.uz/price">
 
 
@@ -515,29 +543,37 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <div class="hero-copy"><span class="eyebrow"><span class="dot"></span><span data-i18n="eyebrow">Студия персональных подарков</span></span><h1 id="hero-title"><span class="hero-line" data-i18n="hero1">Прайс-</span><br><span class="hero-line" data-i18n="hero2">каталог</span><span>.</span></h1><p data-i18n="heroDesc">Персональные подарки, печатная продукция и фирменные наборы. Сделаем на заказ в Ташкенте.</p><div class="hero-buttons"><a href="#catalog" class="button primary" data-i18n="browse">Смотреть каталог</a><a href="https://t.me/takto_order" target="_blank" rel="noopener" class="button secondary" data-i18n="writeTg">Написать в Telegram</a></div><a class="hero-help" href="#how-order"><span data-i18n="howLink">Как заказать и получить</span><span aria-hidden="true">↓</span></a></div>
  <div class="hero-pic"><img id="hero-image" alt="Пример оформления подарочного набора" data-i18n-alt="heroAlt"><div class="photo-tag" data-i18n="photoTag">Сделано с любовью ♡</div><span class="hero-sticker"><span data-i18n="sticker1">ТВОЁ.</span><br><span data-i18n="sticker2">НАВСЕГДА.</span></span></div>
 </section>
+<section class="how-section how-quick" id="how-order" aria-labelledby="how-title">
+ <div class="how-quick-head">
+  <div class="how-quick-copy"><h2 id="how-title" data-i18n="howQuickTitle">Заказ и получение</h2><p data-i18n="howQuickSub">Всё просто — оформляем в Telegram.</p></div>
+  <div class="how-quick-actions" role="group" aria-label="Информация о заказе" data-i18n-aria="howQuickTitle">
+   <button type="button" class="how-quick-btn" data-how-open="steps" aria-expanded="false" aria-controls="how-panel-steps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8V5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v3M4 8h16l1 12H3z"/><path d="m9 13 2 2 4-4"/></svg><span data-i18n="howQuickOrder">Как заказать</span><i class="how-arrow" aria-hidden="true"></i></button>
+   <button type="button" class="how-quick-btn" data-how-open="delivery" aria-expanded="false" aria-controls="how-panel-delivery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h13v12H2zM15 10h4l3 3v5h-7M15 13h7"/><circle cx="6" cy="18" r="2" fill="var(--quick-icon-bg,#f8f0e4)"/><circle cx="19" cy="18" r="2" fill="var(--quick-icon-bg,#f8f0e4)"/></svg><span data-i18n="howQuickDelivery">Доставка</span><i class="how-arrow" aria-hidden="true"></i></button>
+   <button type="button" class="how-quick-btn" data-how-open="payment" aria-expanded="false" aria-controls="how-panel-payment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M3 10h18M6 15h4m3 0h3"/></svg><span data-i18n="howQuickPayment">Оплата и сроки</span><i class="how-arrow" aria-hidden="true"></i></button>
+  </div>
+ </div>
+ <div class="how-quick-body" id="how-quick-body" hidden>
+  <div class="how-panel" id="how-panel-steps" data-how-panel="steps" hidden>
+   <ol class="how-steps">
+    <li class="how-step"><span class="how-num" aria-hidden="true">01</span><div><h3 data-i18n="howStep1">Выбери подарок</h3><p data-i18n="howStep1Desc">Найди в каталоге нужные товары, нажми «+» и укажи количество.</p></div></li>
+    <li class="how-step"><span class="how-num" aria-hidden="true">02</span><div><h3 data-i18n="howStep2">Отправь заявку</h3><p data-i18n="howStep2Desc">Открой «Моя заявка», отправь её в Telegram. Пришли фото, текст или свою идею.</p></div></li>
+    <li class="how-step"><span class="how-num" aria-hidden="true">03</span><div><h3 data-i18n="howStep3">Согласуй детали</h3><p data-i18n="howStep3Desc">Уточним дизайн, итоговую цену, срок изготовления и условия оплаты.</p></div></li>
+    <li class="how-step"><span class="how-num" aria-hidden="true">04</span><div><h3 data-i18n="howStep4">Получи заказ</h3><p data-i18n="howStep4Desc">Согласуем удобный способ получения и время, когда заказ будет готов.</p></div></li>
+   </ol>
+  </div>
+  <article class="how-info how-panel" id="how-panel-delivery" data-how-panel="delivery" hidden>
+   <div><h3 data-i18n="howDelivery">Доставка и получение</h3><p data-i18n="howDeliveryDesc">Укажи город, район и желаемую дату в Telegram. Уточним доступный способ получения, стоимость доставки и время до подтверждения заказа.</p></div>
+  </article>
+  <article class="how-info how-panel" id="how-panel-payment" data-how-panel="payment" hidden>
+   <div><h3 data-i18n="howPayment">Оплата и сроки</h3><p data-i18n="howPaymentDesc">Изделия делаем под заказ. Срок зависит от объёма и сложности. Итоговую сумму и способ оплаты согласуем с тобой заранее.</p></div>
+  </article>
+  <div class="how-footer"><p data-i18n="howTip">Есть особая идея или срочный заказ? Напиши нам, обсудим, что возможно.</p><a href="https://t.me/takto_order" target="_blank" rel="noopener" class="button primary" data-i18n="howContact">Обсудить в Telegram</a></div>
+ </div>
+</section>
 <section class="intro" id="catalog"><div><p class="kicker" data-i18n="kicker">TAKTO. / АССОРТИМЕНТ</p><h2><span class="catalog-label" data-i18n="catalog">Каталог</span><span>.</span></h2></div><p class="intro-desc" data-i18n="intro">Выбери категорию, добавь нужные позиции и отправь заявку. Цены в сумах.</p></section>
 <div class="controls"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="query" type="search" placeholder="Найти товар..." data-i18n-placeholder="searchPlaceholder" autocomplete="off" aria-label="Найти товар" data-i18n-aria="searchLabel"><button id="clear" type="button" aria-label="Очистить поиск" data-i18n-aria="clearSearch" hidden>×</button></label><nav class="chips" id="chips" aria-label="Категории" data-i18n-aria="categories"></nav><div id="search-status" role="status" aria-live="polite"></div></div>
 <div class="catalog" id="catalog-list"></div>
-<section class="how-section" id="how-order" aria-labelledby="how-title">
- <div class="how-heading"><div><p class="how-kicker">TAKTO. / <span data-i18n="howKicker">ИНФОРМАЦИЯ</span></p><h2 id="how-title" data-i18n="howTitle">Как заказать и получить.</h2></div><p data-i18n="howIntro">От идеи до готового подарка. Всё обсуждаем напрямую в Telegram, без сложного оформления.</p></div>
- <ol class="how-steps">
-  <li class="how-step"><span class="how-num" aria-hidden="true">01</span><div><h3 data-i18n="howStep1">Выбери подарок</h3><p data-i18n="howStep1Desc">Найди в каталоге нужные товары, нажми «+» и укажи количество.</p></div></li>
-  <li class="how-step"><span class="how-num" aria-hidden="true">02</span><div><h3 data-i18n="howStep2">Отправь заявку</h3><p data-i18n="howStep2Desc">Открой «Моя заявка», отправь её в Telegram. Пришли фото, текст или свою идею.</p></div></li>
-  <li class="how-step"><span class="how-num" aria-hidden="true">03</span><div><h3 data-i18n="howStep3">Согласуй детали</h3><p data-i18n="howStep3Desc">Уточним дизайн, итоговую цену, срок изготовления и условия оплаты.</p></div></li>
-  <li class="how-step"><span class="how-num" aria-hidden="true">04</span><div><h3 data-i18n="howStep4">Получи заказ</h3><p data-i18n="howStep4Desc">Согласуем удобный способ получения и время, когда заказ будет готов.</p></div></li>
- </ol>
- <div class="how-details">
-  <article class="how-info">
-   <div class="how-info-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 8h18v15H2zM20 13h5l5 5v5H20M20 18h10"/><circle cx="8" cy="24" r="3" fill="var(--how-bg)"/><circle cx="25" cy="24" r="3" fill="var(--how-bg)"/></svg></div>
-   <div><h3 data-i18n="howDelivery">Доставка и получение</h3><p data-i18n="howDeliveryDesc">Укажи город, район и желаемую дату в Telegram. Уточним доступный способ получения, стоимость доставки и время до подтверждения заказа.</p></div>
-  </article>
-  <article class="how-info">
-   <div class="how-info-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="4"/><path d="M3 13h26M8 20h5m4 0h3"/></svg></div>
-   <div><h3 data-i18n="howPayment">Оплата и сроки</h3><p data-i18n="howPaymentDesc">Изделия делаем под заказ. Срок зависит от объёма и сложности. Итоговую сумму и способ оплаты согласуем с тобой заранее.</p></div>
-  </article>
- </div>
- <div class="how-footer"><p data-i18n="howTip">Есть особая идея или срочный заказ? Напиши нам, обсудим, что возможно.</p><a href="https://t.me/takto_order" target="_blank" rel="noopener" class="button primary" data-i18n="howContact">Обсудить в Telegram</a></div>
-</section>
+
 <aside class="note"><strong data-i18n="special">Не нашёл нужное?</strong><p data-i18n="specialDesc">Напиши в Telegram, если нужен другой размер, тираж, своё фото или индивидуальный дизайн.</p><div class="note-actions"><a href="https://t.me/takto_order" class="button primary" target="_blank" rel="noopener" data-i18n="discuss">Обсудить заказ в Telegram</a><a href="https://www.instagram.com/taktto.uz/" class="button secondary" target="_blank" rel="noopener">Instagram</a></div><p class="fine" data-i18n="priceNote">Цены на позиции с пометкой «Новинка» предварительные. Уточним наличие материалов, формат, итоговую цену и срок до подтверждения заказа. Фото и визуализации — примеры оформления.</p></aside>
 <section class="takto-play" id="takto-play" aria-labelledby="play-title">
  <div class="play-copy">
@@ -1831,6 +1867,8 @@ Object.assign(window.TAKTO_UI.uz,{
  howPayment:'To‘lov va muddatlar',howPaymentDesc:'Mahsulotlarni buyurtma asosida tayyorlaymiz. Muddat hajm va murakkablikka bog‘liq. Yakuniy summa va to‘lov usulini oldindan kelishamiz.',
  howTip:'Alohida g‘oyangiz yoki shoshilinch buyurtmangiz bormi? Bizga yozing, imkoniyatlarni muhokama qilamiz.',howContact:'Telegramda muhokama qilish'
 });
+Object.assign(window.TAKTO_UI.ru,{howQuickTitle:'Заказ и получение',howQuickSub:'Всё просто — оформляем в Telegram.',howQuickOrder:'Как заказать',howQuickDelivery:'Доставка',howQuickPayment:'Оплата и сроки'});
+Object.assign(window.TAKTO_UI.uz,{howQuickTitle:'Buyurtma va olish',howQuickSub:'Hammasi oson — Telegram orqali.',howQuickOrder:'Qanday buyurtma berish',howQuickDelivery:'Yetkazib berish',howQuickPayment:'To‘lov va muddatlar'});
 applyStatic();render();
 
 document.getElementById("hero-image").src=window.TAKTO_ASSETS["gift-sets-photo.webp"];
@@ -1932,6 +1970,23 @@ document.getElementById("hero-image").src=window.TAKTO_ASSETS["gift-sets-photo.w
   })
  },{threshold:.14});
  steps.forEach((step,i)=>{step.style.setProperty('--how-delay',i*55+'ms');observer.observe(step)});
+})();
+;(() => {
+ const section=document.getElementById('how-order'),body=document.getElementById('how-quick-body');if(!section||!body)return;
+ const buttons=[...section.querySelectorAll('[data-how-open]')],panels=[...section.querySelectorAll('[data-how-panel]')];
+ let active=null;
+ function choose(name,toggle=true){
+  if(!buttons.some(b=>b.dataset.howOpen===name))return;
+  active=toggle&&active===name?null:name;
+  buttons.forEach(b=>b.setAttribute('aria-expanded',String(b.dataset.howOpen===active)));
+  panels.forEach(p=>p.hidden=p.dataset.howPanel!==active);
+  body.hidden=!active;
+ }
+ buttons.forEach(b=>b.addEventListener('click',()=>choose(b.dataset.howOpen)));
+ function openFromHash(){const hash=location.hash;if(hash==='#how-order')choose('steps',false);else if(hash==='#how-delivery')choose('delivery',false);else if(hash==='#how-payment')choose('payment',false)}
+ document.querySelector('.hero-help')?.addEventListener('click',()=>choose('steps',false));
+ window.addEventListener('hashchange',openFromHash);
+ openFromHash();
 })();
 </script>
 </body></html>
